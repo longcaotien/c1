@@ -226,7 +226,7 @@ export function App() {
                       : subject === 'biology'
                       ? 'Đang chờ tài liệu nguồn từ người dùng'
                       : subject === 'sql'
-                      ? 'Chương 1: Databases & Tables — mã lệnh MySQL + 9 hình vẽ lại + bài tập có đáp án'
+                      ? 'Chương 1: Databases & Tables — bản dịch ĐẦY ĐỦ 96 trang sách + console MySQL + bài tập có đáp án'
                       : chapter === '17'
                       ? 'Trang 226 – 233 (Đầy đủ 8 Hình & 11 Bài tập)'
                       : chapter === '18'
@@ -538,7 +538,7 @@ export function App() {
                   <span>BẢN DỊCH TIẾNG VIỆT — CHƯƠNG 1: DATABASES AND TABLES (HEAD FIRST SQL)</span>
                 </div>
                 <span className="text-[11px] text-stone-500 hidden md:inline">
-                  Mã lệnh MySQL nguyên bản + 9 hình vẽ lại (S1.1 – S1.9)
+                  Bản dịch ĐẦY ĐỦ 96 trang sách: console MySQL nguyên bản + mọi bài tập & lời giải
                 </span>
               </div>
               <SQLChapter1 showSolutions={showSolutionsGlobal} />
