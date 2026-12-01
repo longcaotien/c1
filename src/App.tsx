@@ -16,7 +16,9 @@ import { LATEX_SECTIONS_13, FULL_LATEX_DOCUMENT_13 } from './data/latexSource13'
 import { LATEX_SECTIONS_MATH1, FULL_LATEX_DOCUMENT_MATH1 } from './data/latexSourceMath1';
 import { LATEX_SECTIONS_25, FULL_LATEX_DOCUMENT_25 } from './data/latexSource25';
 import { SQLChapter1 } from './components/SQLChapter1';
+import { SQLChapter4 } from './components/SQLChapter4';
 import { LATEX_SECTIONS_SQL1, FULL_LATEX_DOCUMENT_SQL1 } from './data/latexSourceSQL1';
+import { LATEX_SECTIONS_SQL4, FULL_LATEX_DOCUMENT_SQL4 } from './data/latexSourceSQL4';
 import {
   BookOpen,
   Code2,
@@ -94,11 +96,14 @@ export function App() {
   const [activeLatexSection, setActiveLatexSection] = useState<string>('full');
   const [showSolutionsGlobal, setShowSolutionsGlobal] = useState<boolean>(false);
   const [copiedFull, setCopiedFull] = useState<boolean>(false);
+  const [sqlChapter, setSqlChapter] = useState<'1' | '4'>('4');
 
   const PAGE_TABS = chapter === '17' ? PAGE_TABS_17 : chapter === '18' ? PAGE_TABS_18 : chapter === '25' ? PAGE_TABS_25 : PAGE_TABS_13;
   const fullLatex =
     subject === 'sql'
-      ? FULL_LATEX_DOCUMENT_SQL1
+      ? sqlChapter === '1'
+        ? FULL_LATEX_DOCUMENT_SQL1
+        : FULL_LATEX_DOCUMENT_SQL4
       : subject === 'math'
       ? FULL_LATEX_DOCUMENT_MATH1
       : chapter === '17'
@@ -227,7 +232,9 @@ export function App() {
                       : subject === 'biology'
                       ? 'Đang chờ tài liệu nguồn từ người dùng'
                       : subject === 'sql'
-                      ? 'Chương 1: Databases & Tables — bản dịch ĐẦY ĐỦ 96 trang sách + console MySQL + bài tập có đáp án'
+                      ? sqlChapter === '1'
+                        ? 'Chương 1: Databases & Tables — bản dịch ĐẦY ĐỦ 96 trang sách + console MySQL + bài tập có đáp án'
+                        : 'Chương 4: Better WHERE Clauses — bản dịch ĐẦY ĐỦ 62 trang sách + console MySQL + bài tập có đáp án'
                       : chapter === '17'
                       ? 'Trang 226 – 233 (Đầy đủ 8 Hình & 11 Bài tập)'
                       : chapter === '18'
@@ -243,7 +250,9 @@ export function App() {
                     : subject === 'biology'
                     ? 'Phần Sinh học — nội dung sẽ mở khi có tài liệu nguồn'
                     : subject === 'sql'
-                    ? 'Bản Dịch Tiếng Việt & Mã Nguồn LaTeX: Databases and Tables — Tổ chức thông tin của bạn'
+                    ? sqlChapter === '1'
+                      ? 'Bản Dịch Tiếng Việt & Mã Nguồn LaTeX: Databases and Tables — Tổ chức thông tin của bạn'
+                      : 'Bản Dịch Tiếng Việt & Mã Nguồn LaTeX: Better WHERE Clauses — Lọc các hàng'
                     : chapter === '17'
                     ? 'Bản Dịch Tiếng Việt & Mã Nguồn LaTeX: Alcohol, Ester và Carboxylic Acid'
                     : chapter === '18'
@@ -411,7 +420,9 @@ export function App() {
                     {showSolutionsGlobal
                       ? 'Đang hiện Đáp án'
                       : subject === 'sql'
-                      ? 'Hiện Đáp án (Luyện tập 1–8)'
+                      ? sqlChapter === '1'
+                        ? 'Hiện Đáp án (Luyện tập 1–8)'
+                        : 'Hiện Đáp án (Bài tập Chương 4)'
                       : chapter === '17'
                       ? 'Hiện Đáp án (Câu 1–8)'
                       : chapter === '18'
@@ -511,9 +522,38 @@ export function App() {
         {subject === 'biology' && <BiologyPlaceholder />}
 
         {/* ==================== SQL ==================== */}
+        {subject === 'sql' && (
+          <div className="mb-4 flex flex-wrap items-center gap-2 rounded-lg border border-stone-300 bg-white px-3 py-2 shadow-2xs print:hidden">
+            <span className="font-sans text-[11px] font-bold uppercase tracking-wider text-stone-500">Chương SQL:</span>
+            <button
+              type="button"
+              onClick={() => {
+                setSqlChapter('1');
+                setActiveLatexSection('full');
+              }}
+              className={`cursor-pointer rounded-md px-3 py-1.5 font-sans text-xs font-semibold transition-colors ${
+                sqlChapter === '1' ? 'bg-[#00758f] text-white shadow-xs' : 'text-stone-600 hover:bg-stone-100'
+              }`}
+            >
+              Chương 1 — Databases &amp; Tables
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setSqlChapter('4');
+                setActiveLatexSection('full');
+              }}
+              className={`cursor-pointer rounded-md px-3 py-1.5 font-sans text-xs font-semibold transition-colors ${
+                sqlChapter === '4' ? 'bg-[#00758f] text-white shadow-xs' : 'text-stone-600 hover:bg-stone-100'
+              }`}
+            >
+              Chương 4 — Better WHERE Clauses
+            </button>
+          </div>
+        )}
         {subject === 'sql' && viewMode === 'preview' && (
           <div className="max-w-5xl mx-auto">
-            <SQLChapter1 showSolutions={showSolutionsGlobal} />
+            {sqlChapter === '1' ? <SQLChapter1 showSolutions={showSolutionsGlobal} /> : <SQLChapter4 showSolutions={showSolutionsGlobal} />}
           </div>
         )}
 
@@ -522,10 +562,10 @@ export function App() {
             <LatexCodeViewer
               activeSectionId={activeLatexSection}
               onSelectSection={setActiveLatexSection}
-              sections={LATEX_SECTIONS_SQL1}
-              chapterTag="Chương 1"
-              pageRange="Databases & Tables"
-              downloadPrefix="HeadFirst_SQL_Ch1"
+              sections={sqlChapter === '1' ? LATEX_SECTIONS_SQL1 : LATEX_SECTIONS_SQL4}
+              chapterTag={sqlChapter === '1' ? 'Chương 1' : 'Chương 4'}
+              pageRange={sqlChapter === '1' ? 'Databases & Tables' : 'Better WHERE Clauses'}
+              downloadPrefix={sqlChapter === '1' ? 'HeadFirst_SQL_Ch1' : 'HeadFirst_SQL_Ch4_Better_WHERE_Clauses_VI'}
             />
           </div>
         )}
@@ -536,22 +576,28 @@ export function App() {
               <div className="bg-white rounded-xl px-4 py-2.5 border border-stone-300 flex items-center justify-between shadow-2xs print:hidden">
                 <div className="flex items-center gap-2 text-xs font-bold text-stone-800">
                   <FileCheck2 className="w-4 h-4 text-[#00758f]" />
-                  <span>BẢN DỊCH TIẾNG VIỆT — CHƯƠNG 1: DATABASES AND TABLES (HEAD FIRST SQL)</span>
+                  <span>
+                    {sqlChapter === '1'
+                      ? 'BẢN DỊCH TIẾNG VIỆT — CHƯƠNG 1: DATABASES AND TABLES (HEAD FIRST SQL)'
+                      : 'BẢN DỊCH TIẾNG VIỆT — CHƯƠNG 4: BETTER WHERE CLAUSES — FILTERING ROWS (HEAD FIRST SQL)'}
+                  </span>
                 </div>
                 <span className="text-[11px] text-stone-500 hidden md:inline">
-                  Bản dịch ĐẦY ĐỦ 96 trang sách: console MySQL nguyên bản + mọi bài tập & lời giải
+                  {sqlChapter === '1'
+                    ? 'Bản dịch ĐẦY ĐỦ 96 trang sách: console MySQL nguyên bản + mọi bài tập & lời giải'
+                    : 'Bản dịch ĐẦY ĐỦ 62 trang sách: console MySQL nguyên bản + mọi bài tập & lời giải'}
                 </span>
               </div>
-              <SQLChapter1 showSolutions={showSolutionsGlobal} />
+              {sqlChapter === '1' ? <SQLChapter1 showSolutions={showSolutionsGlobal} /> : <SQLChapter4 showSolutions={showSolutionsGlobal} />}
             </div>
             <div className="xl:col-span-5 xl:sticky xl:top-28 print:hidden">
               <LatexCodeViewer
                 activeSectionId={activeLatexSection}
                 onSelectSection={setActiveLatexSection}
-                sections={LATEX_SECTIONS_SQL1}
-                chapterTag="Chương 1"
-                pageRange="Databases & Tables"
-                downloadPrefix="HeadFirst_SQL_Ch1"
+                sections={sqlChapter === '1' ? LATEX_SECTIONS_SQL1 : LATEX_SECTIONS_SQL4}
+                chapterTag={sqlChapter === '1' ? 'Chương 1' : 'Chương 4'}
+                pageRange={sqlChapter === '1' ? 'Databases & Tables' : 'Better WHERE Clauses'}
+                downloadPrefix={sqlChapter === '1' ? 'HeadFirst_SQL_Ch1' : 'HeadFirst_SQL_Ch4_Better_WHERE_Clauses_VI'}
               />
             </div>
           </div>
