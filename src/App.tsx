@@ -7,6 +7,7 @@ import { StudyExtras18 } from './components/StudyExtras18';
 import { StudyExtras13 } from './components/StudyExtras13';
 import { TextbookPages25 } from './components/TextbookPages25';
 import { StudyExtras25 } from './components/StudyExtras25';
+import { TextbookPages26 } from './components/TextbookPages26';
 import { MathChapter1 } from './components/MathChapter1';
 import { BiologyPlaceholder } from './components/BiologyPlaceholder';
 import { FigureZoom } from './components/FigureZoom';
@@ -15,6 +16,7 @@ import { LATEX_SECTIONS_18, FULL_LATEX_DOCUMENT_18 } from './data/latexSource18'
 import { LATEX_SECTIONS_13, FULL_LATEX_DOCUMENT_13 } from './data/latexSource13';
 import { LATEX_SECTIONS_MATH1, FULL_LATEX_DOCUMENT_MATH1 } from './data/latexSourceMath1';
 import { LATEX_SECTIONS_25, FULL_LATEX_DOCUMENT_25 } from './data/latexSource25';
+import { LATEX_SECTIONS_26, FULL_LATEX_DOCUMENT_26 } from './data/latexSource26';
 import { SQLChapter1 } from './components/SQLChapter1';
 import { SQLChapter4 } from './components/SQLChapter4';
 import { LATEX_SECTIONS_SQL1, FULL_LATEX_DOCUMENT_SQL1 } from './data/latexSourceSQL1';
@@ -37,7 +39,7 @@ import {
 } from 'lucide-react';
 
 type ViewMode = 'split' | 'preview' | 'latex' | 'study';
-type Chapter = '13' | '17' | '18' | '25';
+type Chapter = '13' | '17' | '18' | '25' | '26';
 type Subject = 'chemistry' | 'math' | 'biology' | 'sql';
 
 const PAGE_TABS_13 = [
@@ -88,9 +90,19 @@ const PAGE_TABS_25 = [
   { id: 'p391', label: 'Trang 391–392' },
 ];
 
+const PAGE_TABS_26 = [
+  { id: 'all', label: 'Tất cả (393–399)' },
+  { id: 'p393', label: 'Trang 393' },
+  { id: 'p394', label: 'Trang 394' },
+  { id: 'p395', label: 'Trang 395' },
+  { id: 'p397', label: 'Trang 397' },
+  { id: 'p398', label: 'Trang 398' },
+  { id: 'p399', label: 'Trang 399' },
+];
+
 export function App() {
   const [subject, setSubject] = useState<Subject>('sql');
-  const [chapter, setChapter] = useState<Chapter>('25');
+  const [chapter, setChapter] = useState<Chapter>('26');
   const [viewMode, setViewMode] = useState<ViewMode>('split');
   const [selectedPageFilter, setSelectedPageFilter] = useState<string>('all');
   const [activeLatexSection, setActiveLatexSection] = useState<string>('full');
@@ -98,7 +110,16 @@ export function App() {
   const [copiedFull, setCopiedFull] = useState<boolean>(false);
   const [sqlChapter, setSqlChapter] = useState<'1' | '4'>('4');
 
-  const PAGE_TABS = chapter === '17' ? PAGE_TABS_17 : chapter === '18' ? PAGE_TABS_18 : chapter === '25' ? PAGE_TABS_25 : PAGE_TABS_13;
+  const PAGE_TABS =
+    chapter === '17'
+      ? PAGE_TABS_17
+      : chapter === '18'
+      ? PAGE_TABS_18
+      : chapter === '25'
+      ? PAGE_TABS_25
+      : chapter === '26'
+      ? PAGE_TABS_26
+      : PAGE_TABS_13;
   const fullLatex =
     subject === 'sql'
       ? sqlChapter === '1'
@@ -112,6 +133,8 @@ export function App() {
       ? FULL_LATEX_DOCUMENT_18
       : chapter === '25'
       ? FULL_LATEX_DOCUMENT_25
+      : chapter === '26'
+      ? FULL_LATEX_DOCUMENT_26
       : FULL_LATEX_DOCUMENT_13;
 
   const switchSubject = (s: Subject) => {
@@ -164,6 +187,8 @@ export function App() {
         ? 'Chuong18_CarbonylCompounds_Trang234_243_VI.tex'
         : chapter === '25'
         ? 'Chuong25_Benzene_Compounds_Trang382_392_VI.tex'
+        : chapter === '26'
+        ? 'Chuong26_CarboxylicAcids_Derivatives_Trang393_399_VI.tex'
         : 'Chuong13_Nitrogen_Sulfur_Trang180_186_VI.tex';
     document.body.appendChild(a);
     a.click();
@@ -241,6 +266,8 @@ export function App() {
                       ? 'Trang 234 – 243 (Đầy đủ 10 Hình vẽ lại SVG & 8 Bài tập có đáp án)'
                       : chapter === '25'
                       ? 'Trang 382 – 392 (14 Hình vẽ lại SVG chính xác & Câu 1–8 + EOC có đáp án)'
+                      : chapter === '26'
+                      ? 'Trang 393 – 399 (Hình vẽ lại SVG chính xác: cơ chế thuỷ phân, bảng Ka & Câu 1–6 + EOC có đáp án)'
                       : 'Trang 180 – 186 (8 Hình vẽ lại SVG cao cấp & 6 Bài tập có đáp án)'}
                   </span>
                 </div>
@@ -259,6 +286,8 @@ export function App() {
                     ? 'Bản Dịch Tiếng Việt & Mã Nguồn LaTeX: Hợp chất Carbonyl (Aldehyde & Ketone)'
                     : chapter === '25'
                     ? 'Bản Dịch Tiếng Việt & Mã Nguồn LaTeX: Benzene and its Compounds (Arene & Phenol)'
+                    : chapter === '26'
+                    ? 'Bản Dịch Tiếng Việt & Mã Nguồn LaTeX: Carboxylic Acids and their Derivatives'
                     : 'Bản Dịch Tiếng Việt & Mã Nguồn LaTeX: Nitrogen và Sulfur (Acid Rain & Phân bón)'}
                 </h1>
               </div>
@@ -345,6 +374,15 @@ export function App() {
                   >
                     Chương 25
                   </button>
+                  <button
+                    type="button"
+                    onClick={() => switchChapter('26')}
+                    className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all cursor-pointer ${
+                      chapter === '26' ? 'bg-[#d33427] text-white shadow-xs' : 'text-stone-600 hover:text-stone-900'
+                    }`}
+                  >
+                    Chương 26
+                  </button>
                 </div>
               )}
 
@@ -387,7 +425,7 @@ export function App() {
                     <Code2 className="w-3.5 h-3.5 text-emerald-600" />
                     <span>Mã LaTeX Đầy Đủ</span>
                   </button>
-                  {subject === 'chemistry' && chapter !== '17' && (
+                  {subject === 'chemistry' && chapter !== '17' && chapter !== '26' && (
                     <button
                       type="button"
                       onClick={() => setViewMode('study')}
@@ -429,6 +467,8 @@ export function App() {
                       ? 'Hiện Đáp án (Câu 1–7)'
                       : chapter === '25'
                       ? 'Hiện Đáp án (Câu 1–8 + EOC)'
+                      : chapter === '26'
+                      ? 'Hiện Đáp án (Câu 1–6 + EOC)'
                       : 'Hiện Đáp án (Câu 1–4)'}
                   </span>
                 </button>
@@ -689,6 +729,12 @@ export function App() {
                 showSolutionsGlobal={showSolutionsGlobal}
                 onViewPageLatex={handleViewPageLatex}
               />
+            ) : chapter === '26' ? (
+              <TextbookPages26
+                selectedPageFilter={selectedPageFilter}
+                showSolutionsGlobal={showSolutionsGlobal}
+                onViewPageLatex={handleViewPageLatex}
+              />
             ) : (
               <TextbookPages13
                 selectedPageFilter={selectedPageFilter}
@@ -704,9 +750,9 @@ export function App() {
             <LatexCodeViewer
               activeSectionId={activeLatexSection}
               onSelectSection={setActiveLatexSection}
-              sections={chapter === '18' ? LATEX_SECTIONS_18 : chapter === '13' ? LATEX_SECTIONS_13 : chapter === '25' ? LATEX_SECTIONS_25 : undefined}
-              chapterTag={chapter === '17' ? 'Chương 17' : chapter === '18' ? 'Chương 18' : chapter === '25' ? 'Chương 25' : 'Chương 13'}
-              pageRange={chapter === '17' ? '226 – 233' : chapter === '18' ? '234 – 243' : chapter === '25' ? '382 – 392' : '180 – 186'}
+              sections={chapter === '18' ? LATEX_SECTIONS_18 : chapter === '13' ? LATEX_SECTIONS_13 : chapter === '25' ? LATEX_SECTIONS_25 : chapter === '26' ? LATEX_SECTIONS_26 : undefined}
+              chapterTag={chapter === '17' ? 'Chương 17' : chapter === '18' ? 'Chương 18' : chapter === '25' ? 'Chương 25' : chapter === '26' ? 'Chương 26' : 'Chương 13'}
+              pageRange={chapter === '17' ? '226 – 233' : chapter === '18' ? '234 – 243' : chapter === '25' ? '382 – 392' : chapter === '26' ? '393 – 399' : '180 – 186'}
               downloadPrefix={
                 chapter === '17'
                     ? 'Cambridge_Chem_Ch17'
@@ -714,6 +760,8 @@ export function App() {
                     ? 'Cambridge_Chem_Ch18'
                     : chapter === '25'
                     ? 'Cambridge_Chem_Ch25'
+                    : chapter === '26'
+                    ? 'Cambridge_Chem_Ch26'
                     : 'Cambridge_Chem_Ch13'
               }
             />
@@ -734,6 +782,8 @@ export function App() {
                       ? 'BẢN DỊCH TIẾNG VIỆT CHUẨN FORM SÁCH GỐC (TRANG 234 – 243)'
                       : chapter === '25'
                       ? 'BẢN DỊCH TIẾNG VIỆT CHUẨN FORM SÁCH GỐC (TRANG 382 – 392)'
+                      : chapter === '26'
+                      ? 'BẢN DỊCH TIẾNG VIỆT CHUẨN FORM SÁCH GỐC (TRANG 393 – 399)'
                       : 'BẢN DỊCH TIẾNG VIỆT CHUẨN FORM SÁCH GỐC (TRANG 180 – 186)'}
                   </span>
                 </div>
@@ -759,6 +809,12 @@ export function App() {
                   showSolutionsGlobal={showSolutionsGlobal}
                   onViewPageLatex={handleViewPageLatex}
                 />
+              ) : chapter === '26' ? (
+                <TextbookPages26
+                  selectedPageFilter={selectedPageFilter}
+                  showSolutionsGlobal={showSolutionsGlobal}
+                  onViewPageLatex={handleViewPageLatex}
+                />
               ) : (
                 <TextbookPages13
                   selectedPageFilter={selectedPageFilter}
@@ -773,9 +829,9 @@ export function App() {
               <LatexCodeViewer
                 activeSectionId={activeLatexSection}
                 onSelectSection={setActiveLatexSection}
-                sections={chapter === '18' ? LATEX_SECTIONS_18 : chapter === '13' ? LATEX_SECTIONS_13 : chapter === '25' ? LATEX_SECTIONS_25 : undefined}
-                chapterTag={chapter === '17' ? 'Chương 17' : chapter === '18' ? 'Chương 18' : chapter === '25' ? 'Chương 25' : 'Chương 13'}
-                pageRange={chapter === '17' ? '226 – 233' : chapter === '18' ? '234 – 243' : chapter === '25' ? '382 – 392' : '180 – 186'}
+                sections={chapter === '18' ? LATEX_SECTIONS_18 : chapter === '13' ? LATEX_SECTIONS_13 : chapter === '25' ? LATEX_SECTIONS_25 : chapter === '26' ? LATEX_SECTIONS_26 : undefined}
+                chapterTag={chapter === '17' ? 'Chương 17' : chapter === '18' ? 'Chương 18' : chapter === '25' ? 'Chương 25' : chapter === '26' ? 'Chương 26' : 'Chương 13'}
+                pageRange={chapter === '17' ? '226 – 233' : chapter === '18' ? '234 – 243' : chapter === '25' ? '382 – 392' : chapter === '26' ? '393 – 399' : '180 – 186'}
                 downloadPrefix={
                   chapter === '17'
                     ? 'Cambridge_Chem_Ch17'
@@ -783,6 +839,8 @@ export function App() {
                     ? 'Cambridge_Chem_Ch18'
                     : chapter === '25'
                     ? 'Cambridge_Chem_Ch25'
+                    : chapter === '26'
+                    ? 'Cambridge_Chem_Ch26'
                     : 'Cambridge_Chem_Ch13'
                 }
               />
@@ -797,7 +855,7 @@ export function App() {
           <div>
             <span className="font-semibold text-stone-300">Toán học:</span> Chương 1 — John Napier, 1614 (e: The Story
             of a Number, Eli Maor). <span className="font-semibold text-stone-300">Hóa học:</span> Chương 13: Nitrogen
-            &amp; sulfur (180–186), Chương 17 (226–233) &amp; Chương 18: Hợp chất carbonyl (234–243) &amp; Chương 25: Benzene and its compounds (382–392).{' '}
+            &amp; sulfur (180–186), Chương 17 (226–233) &amp; Chương 18: Hợp chất carbonyl (234–243) &amp; Chương 25: Benzene and its compounds (382–392) &amp; Chương 26: Carboxylic acids and their derivatives (393–399).{' '}
             <span className="font-semibold text-stone-300">SQL:</span> Chương 1 — Databases and Tables (Head First
             SQL). <span className="font-semibold text-stone-300">Sinh học:</span> đang chờ tài liệu nguồn.
           </div>
