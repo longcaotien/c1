@@ -206,6 +206,81 @@ acidified potassium manganate(VII) --- làm mất màu tím của dung dịch --
 dichromate(VI) --- chuyển dung dịch màu cam thành màu xanh lục.
 `;
 
+export const LATEX_PAGE_396 = String.raw`% ==========================================================================
+% TRANG 396 — ETHANEDIOIC ACID · CHUẨN ĐỘ · ACYL CHLORIDES · CÂU 2-3
+% ==========================================================================
+Một ví dụ phổ biến khác về carboxylic acid có thể bị oxi hoá bởi các tác nhân oxi hoá mạnh hơn này
+là ethanedioic acid (một dicarboxylic acid). Công thức phân tử của nó là H$_2$C$_2$O$_4$. Công thức
+cấu tạo của nó là HOOC---COOH hoặc (COOH)$_2$, và công thức hiển thị của nó được vẽ ở \textbf{Hình
+26.4}: H---O---C(=O)---C(=O)---O---H.
+
+Một dung dịch ethanedioic acid (có thêm sulfuric acid) có thể dùng trong chuẩn độ để chuẩn hoá dung
+dịch potassium manganate(VII). Cũng như với methanoic acid, quá trình oxi hoá tạo thành carbon
+dioxide và nước. Ethanedioic acid dạng rắn có thể được cân chính xác để pha một dung dịch chuẩn có
+nồng độ biết trước. Dung dịch này được đun ấm trong một bình nón (conical flask), và dung dịch
+potassium manganate(VII) cần chuẩn hoá được chảy xuống từ burette. Điểm cuối của chuẩn độ được nhận
+biết khi việc thêm một giọt dung dịch manganate(VII) màu tím làm dung dịch chuyển sang màu hồng.
+Điều này xảy ra khi toàn bộ ethanedioic acid đã bị oxi hoá.
+
+Phương trình ion cân bằng cho phản ứng oxi hoá khử này là:
+\[ \ce{2MnO4^{-} + 6H^{+} + 5H2C2O4 -> 2Mn^{2+} + 10CO2 + 8H2O} \]
+Các ion manganese(II) tạo thành xúc tác cho phản ứng. Đây là một ví dụ của \textbf{autocatalysis}
+(tự xúc tác), trong đó một trong các sản phẩm của phản ứng đóng vai trò chất xúc tác cho chính phản
+ứng đó.
+
+\begin{chemquestion}{2}
+\textbf{a} Vì sao methanoic acid không bao giờ được điều chế bằng cách đun hồi lưu methanol với dung
+dịch acidified potassium dichromate(VI)?\\
+\textbf{b} Xem lại hai nửa phương trình cho quá trình oxi hoá methanoic acid. Hãy viết hai phương
+trình tương tự biểu diễn quá trình oxi hoá ethanedioic acid.\\
+\textbf{c i} Trong một phép chuẩn độ giữa dung dịch ethanedioic acid và potassium manganate(VII),
+ethanedioic acid được đun nóng trong bình nón của nó trước khi thêm dung dịch potassium
+manganate(VII) từ burette. Hãy đề xuất lý do.\\
+\textbf{ii} Trong một thí nghiệm chuẩn hoá dung dịch potassium manganate(VII), 25.0 cm$^3$ dung dịch
+chuẩn ethanedioic acid 0.0500 mol dm$^{-3}$ đã bị oxi hoá hoàn toàn bởi một titre 8.65 cm$^3$ dung
+dịch potassium manganate(VII). Nồng độ của dung dịch potassium manganate(VII) là bao nhiêu?
+
+\textbf{Lời giải:} a) methanoic acid tạo thành lại bị oxi hoá tiếp thành CO$_2$ + H$_2$O khi đun hồi
+lưu với tác nhân oxi hoá dư. b) \ce{H2C2O4 -> 2CO2 + 2H^{+} + 2e^{-}} và \ce{H2C2O4 + [O] -> 2CO2 +
+H2O}. c i) phản ứng rất chậm ở nhiệt độ phòng (năng lượng hoạt hoá cao); đun nóng để phản ứng đủ
+nhanh (Mn$^{2+}$ tạo thành sau đó tự xúc tác). c ii) n(H$_2$C$_2$O$_4$) = 1.25 $\times$ 10$^{-3}$
+mol; n(MnO$_4^-$) = 2/5 $\times$ 1.25 $\times$ 10$^{-3}$ = 5.00 $\times$ 10$^{-4}$ mol; nồng độ =
+5.00 $\times$ 10$^{-4}$ / 0.00865 = 0.0578 mol dm$^{-3}$.
+\end{chemquestion}
+
+\sectionRed{Acyl chlorides}
+\subsectionRed{Điều chế acyl chloride (Making acyl chlorides)}
+Acyl chloride có cấu trúc tương tự một carboxylic acid nhưng nhóm ---OH đã được thay bằng một nguyên
+tử Cl. Công thức hiển thị của ethanoyl chloride: H---C(H)(H)---C(=O)---Cl (nhãn: ethanoyl chloride).
+Công thức cấu tạo của ethanoyl chloride có thể viết là CH$_3$COCl.
+
+Ta có thể điều chế acyl chloride từ carboxylic acid tương ứng bằng phosphorus(V) chloride,
+phosphorus(III) chloride hoặc sulfur dichloride oxide (SOCl$_2$).
+
+Với phosphorus(V) chloride:
+\[ \ce{CH3COOH + PCl5 -> CH3COCl + POCl3 + HCl} \]
+Không cần điều kiện đặc biệt cho phản ứng này.
+
+Với phosphorus(III) chloride:
+\[ \ce{3CH3COOH + PCl3 -> 3CH3COCl + H3PO3} \]
+Cần đun nóng cho phản ứng này.
+
+Với sulfur dichloride oxide:
+\[ \ce{CH3COOH + SOCl2 -> CH3COCl + SO2 + HCl} \]
+Không cần điều kiện đặc biệt cho phản ứng này.
+
+\begin{chemquestion}{3}
+Viết phương trình cân bằng, dùng công thức cấu tạo cho các hợp chất hữu cơ, và nêu điều kiện cần
+thiết, để biểu diễn sự tạo thành: \textbf{a} propanoyl chloride từ một carboxylic acid phù hợp và
+SOCl$_2$; \textbf{b} methanoyl chloride từ một carboxylic acid phù hợp và PCl$_3$; \textbf{c}
+butanoyl chloride từ một carboxylic acid phù hợp và PCl$_5$.
+
+\textbf{Lời giải:} a) \ce{CH3CH2COOH + SOCl2 -> CH3CH2COCl + SO2 + HCl} (không điều kiện đặc biệt).
+b) \ce{3HCOOH + PCl3 -> 3HCOCl + H3PO3} (đun nóng). c) \ce{CH3CH2CH2COOH + PCl5 ->
+CH3CH2CH2COCl + POCl3 + HCl} (không điều kiện đặc biệt).
+\end{chemquestion}
+`;
+
 export const LATEX_PAGE_397 = String.raw`% ==========================================================================
 % TRANG 397 — CÁC PHẢN ỨNG CỦA ACYL CHLORIDE · THUỶ PHÂN · CƠ CHẾ (HÌNH 26.6)
 % ==========================================================================
@@ -399,6 +474,7 @@ export const FULL_LATEX_DOCUMENT_26 = [
   LATEX_PAGE_393,
   LATEX_PAGE_394,
   LATEX_PAGE_395,
+  LATEX_PAGE_396,
   LATEX_PAGE_397,
   LATEX_PAGE_398,
   LATEX_PAGE_399,
@@ -416,6 +492,7 @@ export const LATEX_SECTIONS_26: LatexSectionItem26[] = [
   { id: 'p393', pageNumber: 'Tr. 393', title: 'Mở đầu chương + mục tiêu học tập', subtitle: '7 learning outcomes', latexCode: LATEX_PAGE_393 },
   { id: 'p394', pageNumber: 'Tr. 394', title: 'Giới thiệu · Tính acid · Bảng 26.1', subtitle: 'giấm ăn, Ka, delocalise —COO⁻, nhóm hút electron', latexCode: LATEX_PAGE_394 },
   { id: 'p395', pageNumber: 'Tr. 395', title: 'Hình 26.2 · Câu 1 · Oxi hoá HCOOH', subtitle: 'trục độ mạnh acid, Fehling/Tollens, số oxi hoá +2→+4', latexCode: LATEX_PAGE_395 },
+  { id: 'p396', pageNumber: 'Tr. 396', title: 'Ethanedioic acid · chuẩn độ · điều chế acyl chloride · Câu 2–3', subtitle: 'Hình 26.4, autocatalysis, PCl₅/PCl₃/SOCl₂', latexCode: LATEX_PAGE_396 },
   { id: 'p397', pageNumber: 'Tr. 397', title: 'Acyl chloride · Thuỷ phân · Cơ chế 26.6', subtitle: 'RCOCl + HZ, benzoyl chloride, cộng hợp–loại', latexCode: LATEX_PAGE_397 },
   { id: 'p398', pageNumber: 'Tr. 398', title: 'Aryl chloride · Câu 4–5 · Alcohol/phenol · Amine · Câu 6', subtitle: 'ease of hydrolysis, ester, amide thế', latexCode: LATEX_PAGE_398 },
   { id: 'p399', pageNumber: 'Tr. 399', title: 'Tóm tắt + câu hỏi cuối chương', subtitle: '5 bullets summary, EOC 1–2 (16 điểm) kèm lời giải', latexCode: LATEX_PAGE_399 },

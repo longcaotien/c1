@@ -198,6 +198,66 @@ export const Figure26_2: React.FC = () => {
   );
 };
 
+/* ---------- Hình 26.4: ethanedioic acid (dicarboxylic) ---------- */
+export const Figure26_4: React.FC = () => (
+  <figure className="my-3">
+    <svg viewBox="0 0 300 100" className="mx-auto w-full max-w-[300px]">
+      <g stroke={INK} strokeWidth={1.5} fill="none">
+        {/* H—O— trái */}
+        <text x="18" y="72" style={MONO}>H</text>
+        <line x1="32" y1="68" x2="44" y2="68" />
+        <text x="46" y="72" style={MONO}>O</text>
+        <line x1="60" y1="64" x2="74" y2="54" />
+        {/* C trái */}
+        <text x="74" y="52" style={MONO}>C</text>
+        <line x1="78" y1="40" x2="88" y2="26" />
+        <line x1="82" y1="43" x2="92" y2="29" />
+        <text x="90" y="24" style={MONO}>O</text>
+        {/* C—C */}
+        <line x1="88" y1="48" x2="108" y2="48" />
+        {/* C phải */}
+        <text x="108" y="52" style={MONO}>C</text>
+        <line x1="112" y1="40" x2="122" y2="26" />
+        <line x1="116" y1="43" x2="126" y2="29" />
+        <text x="124" y="24" style={MONO}>O</text>
+        <line x1="122" y1="54" x2="136" y2="64" />
+        <text x="138" y="72" style={MONO}>O</text>
+        <line x1="152" y1="68" x2="164" y2="68" />
+        <text x="166" y="72" style={MONO}>H</text>
+      </g>
+    </svg>
+    <figcaption className={CAP26}>
+      <strong>Hình 26.4</strong> — Công thức hiển thị của ethanedioic acid (HOOC—COOH).
+    </figcaption>
+  </figure>
+);
+
+/* ---------- p396: công thức hiển thị ethanoyl chloride ---------- */
+export const FigEthanoylChloride: React.FC = () => (
+  <figure className="my-3">
+    <svg viewBox="0 0 220 110" className="mx-auto w-full max-w-[220px]">
+      <g stroke={INK} strokeWidth={1.5} fill="none">
+        <text x="52" y="30" style={MONO}>H</text>
+        <line x1="56" y1="36" x2="56" y2="50" />
+        <text x="24" y="60" style={MONO}>H</text>
+        <line x1="38" y1="56" x2="52" y2="56" />
+        <text x="52" y="60" style={MONO}>C</text>
+        <line x1="56" y1="64" x2="56" y2="78" />
+        <text x="52" y="90" style={MONO}>H</text>
+        <line x1="66" y1="56" x2="84" y2="56" />
+        <text x="84" y="60" style={MONO}>C</text>
+        <line x1="90" y1="48" x2="102" y2="34" />
+        <line x1="94" y1="52" x2="106" y2="38" />
+        <text x="104" y="34" style={MONO}>O</text>
+        <line x1="92" y1="64" x2="104" y2="76" />
+        <text x="104" y="86" style={MONO}>Cl</text>
+      </g>
+      <text x="52" y="106" style={{ ...TXT, fontSize: 11 }}>ethanoyl chloride</text>
+    </svg>
+    <figcaption className={CAP26}>Công thức hiển thị của ethanoyl chloride (CH₃COCl).</figcaption>
+  </figure>
+);
+
 /* ---------- Hình 26.3: methanoic acid ---------- */
 export const Figure26_3: React.FC = () => (
   <figure className="my-3">

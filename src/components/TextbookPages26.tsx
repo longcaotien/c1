@@ -7,6 +7,8 @@ import {
   Table26_1,
   Figure26_2,
   Figure26_3,
+  Figure26_4,
+  FigEthanoylChloride,
   EqOxidationHalf,
   Figure26_5,
   FigDeltaAcyl,
@@ -27,8 +29,11 @@ import {
 const H2: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <h2 className="text-lg font-bold text-[#b8291d] font-sans mt-1 mb-2 leading-snug">{children}</h2>
 );
-const P: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <p className="mb-2.5 text-justify text-[13px] leading-relaxed text-stone-800 font-sans">{children}</p>
+const H3: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <h3 className="text-[14px] font-bold text-[#c4574a] font-sans mt-3 mb-1.5 leading-snug">{children}</h3>
+);
+const P: React.FC<{ children: React.ReactNode; className?: string }> = ({ children, className = '' }) => (
+  <p className={`mb-2.5 text-justify text-[13px] leading-relaxed text-stone-800 font-sans ${className}`}>{children}</p>
 );
 const Eq: React.FC<{ children: React.ReactNode; note?: string }> = ({ children, note }) => (
   <div className="my-2.5 py-2 px-3 bg-white rounded border border-stone-300 font-sans text-[12.5px] text-center">
@@ -252,6 +257,131 @@ export const TextbookPages26: React.FC<TextbookPages26Props> = ({
             potassium manganate(VII) — làm mất màu tím của dung dịch — hoặc potassium dichromate(VI) — chuyển dung
             dịch màu cam thành màu xanh lục.
           </P>
+        </PageWrapper>
+      )}
+
+      {/* ==================== TRANG 396 ==================== */}
+      {show('p396') && (
+        <PageWrapper pageNumber={396} side="right" pageId="p396" onViewPageLatex={onViewPageLatex}>
+          <P>
+            Một ví dụ phổ biến khác về carboxylic acid có thể bị oxi hoá bởi các tác nhân oxi hoá mạnh hơn này là
+            ethanedioic acid (một dicarboxylic acid). Công thức phân tử của nó là H₂C₂O₄. Công thức cấu tạo của nó là
+            HOOC—COOH hoặc (COOH)₂, và công thức hiển thị của nó được vẽ ở Hình 26.4.
+          </P>
+          <Figure26_4 />
+          <P>
+            Một dung dịch ethanedioic acid (có thêm sulfuric acid) có thể dùng trong chuẩn độ để chuẩn hoá dung dịch
+            potassium manganate(VII). Cũng như với methanoic acid, quá trình oxi hoá tạo ra carbon dioxide và nước.
+            Ethanedioic acid dạng rắn có thể được cân chính xác để pha một dung dịch chuẩn có nồng độ biết trước. Dung
+            dịch này được đun ấm trong một bình nón (conical flask), và dung dịch potassium manganate(VII) cần chuẩn
+            hoá được chảy xuống từ burette. Điểm cuối của chuẩn độ được nhận biết khi việc thêm một giọt dung dịch
+            manganate(VII) màu tím làm dung dịch chuyển sang màu hồng. Điều này xảy ra khi toàn bộ ethanedioic acid đã
+            bị oxi hoá.
+          </P>
+          <P>Phương trình ion cân bằng cho phản ứng oxi hoá khử này là:</P>
+          <Eq note="2 MnO₄⁻ + 6 H⁺ + 5 H₂C₂O₄ → 2 Mn²⁺ + 10 CO₂ + 8 H₂O">
+            2MnO₄⁻ + 6H⁺ + 5H₂C₂O₄ ⟶ 2Mn²⁺ + 10CO₂ + 8H₂O
+          </Eq>
+          <P>
+            Các ion manganese(II) tạo thành xúc tác cho phản ứng. Đây là một ví dụ của <strong>autocatalysis</strong>
+            (tự xúc tác), trong đó một trong các sản phẩm của phản ứng đóng vai trò chất xúc tác cho chính phản ứng đó.
+          </P>
+          <QuestionBox
+            number="2"
+            showSolutionsGlobal={showSolutionsGlobal}
+            solution={
+              <>
+                <p>
+                  <strong>a</strong> Vì khi đun hồi lưu với dung dịch acidified potassium dichromate(VI) dư, methanoic
+                  acid tạo thành lại là chất khử mạnh hơn các carboxylic acid khác nên tiếp tục bị oxi hoá thành CO₂
+                  và H₂O; do đó không thể thu được methanoic acid bằng cách này.
+                </p>
+                <p>
+                  <strong>b</strong> Hai phương trình tương tự cho ethanedioic acid:{' '}
+                  <span className="font-mono">H₂C₂O₄ ⟶ 2CO₂ + 2H⁺ + 2e⁻</span> (chuyển electron, C từ +3 lên +4) và{' '}
+                  <span className="font-mono">H₂C₂O₄ + [O] ⟶ 2CO₂ + H₂O</span> (cộng oxygen từ tác nhân oxi hoá).
+                </p>
+                <p>
+                  <strong>c i</strong> Vì phản ứng có năng lượng hoạt hoá cao / rất chậm ở nhiệt độ phòng; đun nóng làm
+                  phản ứng xảy ra đủ nhanh (và khi Mn²⁺ tạo thành, cơ chế tự xúc tác làm phản ứng nhanh dần).
+                </p>
+                <p>
+                  <strong>c ii</strong> n(H₂C₂O₄) = 0.0250 dm³ × 0.0500 mol dm⁻³ = 1.25 × 10⁻³ mol. Tỉ lệ MnO₄⁻ :
+                  H₂C₂O₄ = 2 : 5 → n(MnO₄⁻) = (2/5) × 1.25 × 10⁻³ = 5.00 × 10⁻⁴ mol. Nồng độ = 5.00 × 10⁻⁴ mol ÷
+                  0.00865 dm³ = <strong>0.0578 mol dm⁻³</strong>.
+                </p>
+              </>
+            }
+          >
+            <p>
+              <strong>a</strong> Vì sao methanoic acid không bao giờ được điều chế bằng cách đun hồi lưu methanol với
+              dung dịch acidified potassium dichromate(VI)?
+            </p>
+            <p>
+              <strong>b</strong> Xem lại hai nửa phương trình cho quá trình oxi hoá methanoic acid. Hãy viết hai phương
+              trình tương tự biểu diễn quá trình oxi hoá ethanedioic acid.
+            </p>
+            <p>
+              <strong>c i</strong> Trong một phép chuẩn độ giữa dung dịch ethanedioic acid và potassium manganate(VII),
+              ethanedioic acid được đun nóng trong bình nón của nó trước khi thêm dung dịch potassium manganate(VII) từ
+              burette. Hãy đề xuất lý do.
+            </p>
+            <p>
+              <strong>ii</strong> Trong một thí nghiệm chuẩn hoá dung dịch potassium manganate(VII), 25.0 cm³ dung dịch
+              chuẩn ethanedioic acid 0.0500 mol dm⁻³ đã bị oxi hoá hoàn toàn bởi một titre 8.65 cm³ dung dịch potassium
+              manganate(VII). Nồng độ của dung dịch potassium manganate(VII) là bao nhiêu?
+            </p>
+          </QuestionBox>
+          <H2>Acyl chlorides</H2>
+          <H3>Điều chế acyl chloride (Making acyl chlorides)</H3>
+          <P>
+            Acyl chloride có cấu trúc tương tự một carboxylic acid nhưng nhóm —OH đã được thay bằng một nguyên tử Cl.
+            Công thức hiển thị của ethanoyl chloride là:
+          </P>
+          <FigEthanoylChloride />
+          <P>Công thức cấu tạo của ethanoyl chloride có thể viết là CH₃COCl.</P>
+          <P>
+            Ta có thể điều chế acyl chloride từ carboxylic acid tương ứng bằng phosphorus(V) chloride, phosphorus(III)
+            chloride hoặc sulfur dichloride oxide (SOCl₂).
+          </P>
+          <P className="mb-1">Với phosphorus(V) chloride:</P>
+          <Eq note="Không cần điều kiện đặc biệt cho phản ứng này.">CH₃COOH + PCl₅ ⟶ CH₃COCl + POCl₃ + HCl</Eq>
+          <P className="mb-1">Với phosphorus(III) chloride:</P>
+          <Eq note="Cần đun nóng cho phản ứng này.">3CH₃COOH + PCl₃ ⟶ 3CH₃COCl + H₃PO₃</Eq>
+          <P className="mb-1">Với sulfur dichloride oxide:</P>
+          <Eq note="Không cần điều kiện đặc biệt cho phản ứng này.">CH₃COOH + SOCl₂ ⟶ CH₃COCl + SO₂ + HCl</Eq>
+          <QuestionBox
+            number="3"
+            showSolutionsGlobal={showSolutionsGlobal}
+            solution={
+              <>
+                <p>
+                  <strong>a</strong> CH₃CH₂COOH + SOCl₂ ⟶ CH₃CH₂COCl + SO₂ + HCl (không cần điều kiện đặc biệt).
+                </p>
+                <p>
+                  <strong>b</strong> 3HCOOH + PCl₃ ⟶ 3HCOCl + H₃PO₃ (cần đun nóng).
+                </p>
+                <p>
+                  <strong>c</strong> CH₃CH₂CH₂COOH + PCl₅ ⟶ CH₃CH₂CH₂COCl + POCl₃ + HCl (không cần điều kiện đặc
+                  biệt).
+                </p>
+              </>
+            }
+          >
+            <p>
+              Viết phương trình cân bằng, dùng công thức cấu tạo cho các hợp chất hữu cơ, và nêu điều kiện cần thiết, để
+              biểu diễn sự tạo thành:
+            </p>
+            <p className="pl-4">
+              <strong>a</strong> propanoyl chloride từ một carboxylic acid phù hợp và SOCl₂
+            </p>
+            <p className="pl-4">
+              <strong>b</strong> methanoyl chloride từ một carboxylic acid phù hợp và PCl₃
+            </p>
+            <p className="pl-4">
+              <strong>c</strong> butanoyl chloride từ một carboxylic acid phù hợp và PCl₅
+            </p>
+          </QuestionBox>
         </PageWrapper>
       )}
 
