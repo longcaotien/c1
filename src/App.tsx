@@ -95,6 +95,7 @@ const PAGE_TABS_26 = [
   { id: 'p393', label: 'Trang 393' },
   { id: 'p394', label: 'Trang 394' },
   { id: 'p395', label: 'Trang 395' },
+  { id: 'p396', label: 'Trang 396' },
   { id: 'p397', label: 'Trang 397' },
   { id: 'p398', label: 'Trang 398' },
   { id: 'p399', label: 'Trang 399' },
