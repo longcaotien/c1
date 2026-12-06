@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { TextbookPages } from './components/TextbookPages';
 import { TextbookPages18 } from './components/TextbookPages18';
 import { TextbookPages13 } from './components/TextbookPages13';
@@ -19,6 +19,7 @@ import { LATEX_SECTIONS_25, FULL_LATEX_DOCUMENT_25 } from './data/latexSource25'
 import { LATEX_SECTIONS_26, FULL_LATEX_DOCUMENT_26 } from './data/latexSource26';
 import { AlgChapterPages } from './components/AlgRenderer';
 import { ALG_FIGURES_0 } from './components/AlgFigures0';
+import { ALG_FIGURES_1 } from './components/AlgFigures1';
 import { ALG_PAGES_0 } from './data/algContent0';
 import { ALG_PAGES_1 } from './data/algContent1';
 import {
@@ -105,6 +106,8 @@ const PAGE_TABS_26 = [
   { id: 'p398', label: 'Trang 398' },
   { id: 'p399', label: 'Trang 399' },
 ];
+
+const ALG_FIGURES_ALL: Record<string, React.FC> = { ...ALG_FIGURES_0, ...ALG_FIGURES_1 };
 
 const PAGE_TABS_ALG0 = [
   { id: 'all', label: 'Tất cả (1–19)' },
@@ -617,7 +620,7 @@ export function App() {
               pages={algChapter === '0' ? ALG_PAGES_0 : ALG_PAGES_1}
               filter={selectedPageFilter}
               chapterTag={algChapter === '0' ? 'Chương 0' : 'Chương 1'}
-              figures={ALG_FIGURES_0}
+              figures={ALG_FIGURES_ALL}
             />
           </div>
         )}
@@ -657,7 +660,7 @@ export function App() {
                 pages={algChapter === '0' ? ALG_PAGES_0 : ALG_PAGES_1}
                 filter={selectedPageFilter}
                 chapterTag={algChapter === '0' ? 'Chương 0' : 'Chương 1'}
-                figures={ALG_FIGURES_0}
+                figures={ALG_FIGURES_ALL}
               />
             </div>
             <div className="xl:col-span-5 xl:sticky xl:top-28 print:hidden">
