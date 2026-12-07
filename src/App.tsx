@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { TextbookPages } from './components/TextbookPages';
 import { TextbookPages18 } from './components/TextbookPages18';
 import { TextbookPages13 } from './components/TextbookPages13';
@@ -17,10 +17,17 @@ import { LATEX_SECTIONS_13, FULL_LATEX_DOCUMENT_13 } from './data/latexSource13'
 import { LATEX_SECTIONS_MATH1, FULL_LATEX_DOCUMENT_MATH1 } from './data/latexSourceMath1';
 import { LATEX_SECTIONS_25, FULL_LATEX_DOCUMENT_25 } from './data/latexSource25';
 import { LATEX_SECTIONS_26, FULL_LATEX_DOCUMENT_26 } from './data/latexSource26';
-import { SQLChapter1 } from './components/SQLChapter1';
-import { SQLChapter4 } from './components/SQLChapter4';
-import { LATEX_SECTIONS_SQL1, FULL_LATEX_DOCUMENT_SQL1 } from './data/latexSourceSQL1';
-import { LATEX_SECTIONS_SQL4, FULL_LATEX_DOCUMENT_SQL4 } from './data/latexSourceSQL4';
+import { AlgChapterPages } from './components/AlgRenderer';
+import { ALG_FIGURES_0 } from './components/AlgFigures0';
+import { ALG_FIGURES_1 } from './components/AlgFigures1';
+import { ALG_PAGES_0 } from './data/algContent0';
+import { ALG_PAGES_1 } from './data/algContent1';
+import {
+  LATEX_SECTIONS_ALG0,
+  LATEX_SECTIONS_ALG1,
+  FULL_LATEX_DOCUMENT_ALG0,
+  FULL_LATEX_DOCUMENT_ALG1,
+} from './data/latexAlg';
 import {
   BookOpen,
   Code2,
@@ -35,12 +42,11 @@ import {
   GraduationCap,
   Sigma,
   Dna,
-  Database,
 } from 'lucide-react';
 
 type ViewMode = 'split' | 'preview' | 'latex' | 'study';
 type Chapter = '13' | '17' | '18' | '25' | '26';
-type Subject = 'chemistry' | 'math' | 'biology' | 'sql';
+type Subject = 'chemistry' | 'math' | 'biology' | 'alg';
 
 const PAGE_TABS_13 = [
   { id: 'all', label: 'Tất cả (180–186)' },
@@ -101,18 +107,33 @@ const PAGE_TABS_26 = [
   { id: 'p399', label: 'Trang 399' },
 ];
 
+const ALG_FIGURES_ALL: Record<string, React.FC> = { ...ALG_FIGURES_0, ...ALG_FIGURES_1 };
+
+const PAGE_TABS_ALG0 = [
+  { id: 'all', label: 'Tất cả (1–19)' },
+  ...Array.from({ length: 19 }, (_, i) => ({ id: `p${i + 1}`, label: `Trang ${i + 1}` })),
+];
+const PAGE_TABS_ALG1 = [
+  { id: 'all', label: 'Tất cả (21–68)' },
+  ...Array.from({ length: 48 }, (_, i) => ({ id: `p${i + 21}`, label: `Trang ${i + 21}` })),
+];
+
 export function App() {
-  const [subject, setSubject] = useState<Subject>('sql');
+  const [subject, setSubject] = useState<Subject>('alg');
   const [chapter, setChapter] = useState<Chapter>('26');
   const [viewMode, setViewMode] = useState<ViewMode>('split');
   const [selectedPageFilter, setSelectedPageFilter] = useState<string>('all');
   const [activeLatexSection, setActiveLatexSection] = useState<string>('full');
   const [showSolutionsGlobal, setShowSolutionsGlobal] = useState<boolean>(false);
   const [copiedFull, setCopiedFull] = useState<boolean>(false);
-  const [sqlChapter, setSqlChapter] = useState<'1' | '4'>('4');
+  const [algChapter, setAlgChapter] = useState<'0' | '1'>('0');
 
   const PAGE_TABS =
-    chapter === '17'
+    subject === 'alg'
+      ? algChapter === '0'
+        ? PAGE_TABS_ALG0
+        : PAGE_TABS_ALG1
+      : chapter === '17'
       ? PAGE_TABS_17
       : chapter === '18'
       ? PAGE_TABS_18
@@ -122,10 +143,10 @@ export function App() {
       ? PAGE_TABS_26
       : PAGE_TABS_13;
   const fullLatex =
-    subject === 'sql'
-      ? sqlChapter === '1'
-        ? FULL_LATEX_DOCUMENT_SQL1
-        : FULL_LATEX_DOCUMENT_SQL4
+    subject === 'alg'
+      ? algChapter === '0'
+        ? FULL_LATEX_DOCUMENT_ALG0
+        : FULL_LATEX_DOCUMENT_ALG1
       : subject === 'math'
       ? FULL_LATEX_DOCUMENT_MATH1
       : chapter === '17'
@@ -178,8 +199,10 @@ export function App() {
     const a = document.createElement('a');
     a.href = url;
     a.download =
-      subject === 'sql'
-        ? 'HeadFirst_SQL_Ch1_Databases_Tables_VI.tex'
+      subject === 'alg'
+        ? algChapter === '0'
+          ? 'JeffErickson_Algorithms_Ch0_Introduction_Trang1_19_VI.tex'
+          : 'JeffErickson_Algorithms_Ch1_Recursion_Trang21_68_VI.tex'
         : subject === 'math'
         ? 'Toan_Ch1_JohnNapier_1614_e_StoryOfANumber_VI.tex'
         : chapter === '17'
@@ -209,8 +232,8 @@ export function App() {
       ? '#7a5c17'
       : subject === 'biology'
       ? '#2e7d46'
-      : subject === 'sql'
-      ? '#00758f'
+      : subject === 'alg'
+      ? '#2456a6'
       : '#d33427';
 
   return (
@@ -229,8 +252,8 @@ export function App() {
                   <Sigma className="w-5 h-5" />
                 ) : subject === 'biology' ? (
                   <Dna className="w-5 h-5" />
-                ) : subject === 'sql' ? (
-                  <Database className="w-5 h-5" />
+                ) : subject === 'alg' ? (
+                  <Code2 className="w-5 h-5" />
                 ) : (
                   <FlaskConical className="w-5 h-5" />
                 )}
@@ -248,8 +271,8 @@ export function App() {
                       ? 'Toán học · e: The Story of a Number (Eli Maor)'
                       : subject === 'biology'
                       ? 'Sinh học · Sắp ra mắt'
-                      : subject === 'sql'
-                      ? 'SQL · Head First SQL (2nd Edition)'
+                      : subject === 'alg'
+                      ? 'Python Algorithms · Algorithms (Jeff Erickson)'
                       : 'Cambridge AS & A Level Chemistry'}
                   </span>
                   <span className="hidden xl:inline text-xs text-stone-500 font-medium">
@@ -257,10 +280,10 @@ export function App() {
                       ? 'Chương 1 (trang 3–10): 8 hình vẽ giải thích chi tiết + thuật ngữ + LaTeX'
                       : subject === 'biology'
                       ? 'Đang chờ tài liệu nguồn từ người dùng'
-                      : subject === 'sql'
-                      ? sqlChapter === '1'
-                        ? 'Chương 1: Databases & Tables — bản dịch ĐẦY ĐỦ 96 trang sách + console MySQL + bài tập có đáp án'
-                        : 'Chương 4: Better WHERE Clauses — bản dịch ĐẦY ĐỦ 62 trang sách + console MySQL + bài tập có đáp án'
+                      : subject === 'alg'
+                      ? algChapter === '0'
+                        ? 'Chương 0: Introduction — bản dịch ĐẦY ĐỦ 19 trang sách + 4 hình vẽ lại + mã giả & Python'
+                        : 'Chương 1: Recursion — bản dịch đầy đủ trang 21–68 + hình vẽ lại + mã giả & Python'
                       : chapter === '17'
                       ? 'Trang 226 – 233 (Đầy đủ 8 Hình & 11 Bài tập)'
                       : chapter === '18'
@@ -277,10 +300,10 @@ export function App() {
                     ? 'Bản Dịch Tiếng Việt & Mã Nguồn LaTeX: John Napier, 1614 — Khởi nguồn của Logarit'
                     : subject === 'biology'
                     ? 'Phần Sinh học — nội dung sẽ mở khi có tài liệu nguồn'
-                    : subject === 'sql'
-                    ? sqlChapter === '1'
-                      ? 'Bản Dịch Tiếng Việt & Mã Nguồn LaTeX: Databases and Tables — Tổ chức thông tin của bạn'
-                      : 'Bản Dịch Tiếng Việt & Mã Nguồn LaTeX: Better WHERE Clauses — Lọc các hàng'
+                    : subject === 'alg'
+                    ? algChapter === '0'
+                      ? 'Bản Dịch Tiếng Việt & Mã Nguồn LaTeX: Algorithms — Chương 0: Introduction'
+                      : 'Bản Dịch Tiếng Việt & Mã Nguồn LaTeX: Algorithms — Chương 1: Recursion'
                     : chapter === '17'
                     ? 'Bản Dịch Tiếng Việt & Mã Nguồn LaTeX: Alcohol, Ester và Carboxylic Acid'
                     : chapter === '18'
@@ -327,12 +350,12 @@ export function App() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => switchSubject('sql')}
+                  onClick={() => switchSubject('alg')}
                   className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all cursor-pointer ${
-                    subject === 'sql' ? 'bg-[#00758f] text-white shadow-xs' : 'text-stone-300 hover:text-white'
+                    subject === 'alg' ? 'bg-[#2456a6] text-white shadow-xs' : 'text-stone-300 hover:text-white'
                   }`}
                 >
-                  SQL (mới)
+                  Python Algorithms
                 </button>
               </div>
 
@@ -443,8 +466,40 @@ export function App() {
                 </div>
               )}
 
-              {/* Toggle Solutions — Hóa học & SQL */}
-              {(subject === 'chemistry' || subject === 'sql') && (
+              {/* Chapter Switcher — Python Algorithms */}
+              {subject === 'alg' && (
+                <div className="inline-flex rounded-lg bg-stone-200 p-1 border border-stone-300">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAlgChapter('0');
+                      setSelectedPageFilter('all');
+                      setActiveLatexSection('full');
+                    }}
+                    className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all cursor-pointer ${
+                      algChapter === '0' ? 'bg-[#2456a6] text-white shadow-xs' : 'text-stone-600 hover:text-stone-900'
+                    }`}
+                  >
+                    Chương 0 — Introduction
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAlgChapter('1');
+                      setSelectedPageFilter('all');
+                      setActiveLatexSection('full');
+                    }}
+                    className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all cursor-pointer ${
+                      algChapter === '1' ? 'bg-[#2456a6] text-white shadow-xs' : 'text-stone-600 hover:text-stone-900'
+                    }`}
+                  >
+                    Chương 1 — Recursion
+                  </button>
+                </div>
+              )}
+
+              {/* Toggle Solutions — Hóa học */}
+              {subject === 'chemistry' && (
                 <button
                   type="button"
                   onClick={() => setShowSolutionsGlobal(!showSolutionsGlobal)}
@@ -458,10 +513,6 @@ export function App() {
                   <span>
                     {showSolutionsGlobal
                       ? 'Đang hiện Đáp án'
-                      : subject === 'sql'
-                      ? sqlChapter === '1'
-                        ? 'Hiện Đáp án (Luyện tập 1–8)'
-                        : 'Hiện Đáp án (Bài tập Chương 4)'
                       : chapter === '17'
                       ? 'Hiện Đáp án (Câu 1–8)'
                       : chapter === '18'
@@ -523,7 +574,7 @@ export function App() {
           </div>
 
           {/* Page Filter Bar — chỉ Hóa học */}
-          {subject === 'chemistry' && viewMode !== 'latex' && viewMode !== 'study' && (
+          {(subject === 'chemistry' || subject === 'alg') && viewMode !== 'latex' && viewMode !== 'study' && (
             <div className="hidden md:flex items-center gap-1.5 overflow-x-auto pt-2.5 mt-2.5 border-t border-stone-200/80 pb-0.5">
               <span className="text-[11px] font-semibold text-stone-500 uppercase tracking-wider mr-1 shrink-0">
                 Chuyển trang nhanh:
@@ -562,83 +613,64 @@ export function App() {
         {/* ==================== SINH HỌC ==================== */}
         {subject === 'biology' && <BiologyPlaceholder />}
 
-        {/* ==================== SQL ==================== */}
-        {subject === 'sql' && (
-          <div className="mb-4 flex flex-wrap items-center gap-2 rounded-lg border border-stone-300 bg-white px-3 py-2 shadow-2xs print:hidden">
-            <span className="font-sans text-[11px] font-bold uppercase tracking-wider text-stone-500">Chương SQL:</span>
-            <button
-              type="button"
-              onClick={() => {
-                setSqlChapter('1');
-                setActiveLatexSection('full');
-              }}
-              className={`cursor-pointer rounded-md px-3 py-1.5 font-sans text-xs font-semibold transition-colors ${
-                sqlChapter === '1' ? 'bg-[#00758f] text-white shadow-xs' : 'text-stone-600 hover:bg-stone-100'
-              }`}
-            >
-              Chương 1 — Databases &amp; Tables
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setSqlChapter('4');
-                setActiveLatexSection('full');
-              }}
-              className={`cursor-pointer rounded-md px-3 py-1.5 font-sans text-xs font-semibold transition-colors ${
-                sqlChapter === '4' ? 'bg-[#00758f] text-white shadow-xs' : 'text-stone-600 hover:bg-stone-100'
-              }`}
-            >
-              Chương 4 — Better WHERE Clauses
-            </button>
-          </div>
-        )}
-        {subject === 'sql' && viewMode === 'preview' && (
-          <div className="max-w-5xl mx-auto">
-            {sqlChapter === '1' ? <SQLChapter1 showSolutions={showSolutionsGlobal} /> : <SQLChapter4 showSolutions={showSolutionsGlobal} />}
-          </div>
-        )}
-
-        {subject === 'sql' && viewMode === 'latex' && (
-          <div className="max-w-6xl mx-auto">
-            <LatexCodeViewer
-              activeSectionId={activeLatexSection}
-              onSelectSection={setActiveLatexSection}
-              sections={sqlChapter === '1' ? LATEX_SECTIONS_SQL1 : LATEX_SECTIONS_SQL4}
-              chapterTag={sqlChapter === '1' ? 'Chương 1' : 'Chương 4'}
-              pageRange={sqlChapter === '1' ? 'Databases & Tables' : 'Better WHERE Clauses'}
-              downloadPrefix={sqlChapter === '1' ? 'HeadFirst_SQL_Ch1' : 'HeadFirst_SQL_Ch4_Better_WHERE_Clauses_VI'}
+        {/* ==================== PYTHON ALGORITHMS ==================== */}
+        {subject === 'alg' && viewMode === 'preview' && (
+          <div className="max-w-4xl mx-auto">
+            <AlgChapterPages
+              pages={algChapter === '0' ? ALG_PAGES_0 : ALG_PAGES_1}
+              filter={selectedPageFilter}
+              chapterTag={algChapter === '0' ? 'Chương 0' : 'Chương 1'}
+              figures={ALG_FIGURES_ALL}
             />
           </div>
         )}
 
-        {subject === 'sql' && viewMode === 'split' && (
+        {subject === 'alg' && viewMode === 'latex' && (
+          <div className="max-w-6xl mx-auto">
+            <LatexCodeViewer
+              activeSectionId={activeLatexSection}
+              onSelectSection={setActiveLatexSection}
+              sections={algChapter === '0' ? LATEX_SECTIONS_ALG0 : LATEX_SECTIONS_ALG1}
+              chapterTag={algChapter === '0' ? 'Chương 0' : 'Chương 1'}
+              pageRange={algChapter === '0' ? 'Trang 1 – 19' : 'Trang 21 – 68'}
+              downloadPrefix={algChapter === '0' ? 'JeffErickson_Algorithms_Ch0' : 'JeffErickson_Algorithms_Ch1'}
+            />
+          </div>
+        )}
+
+        {subject === 'alg' && viewMode === 'split' && (
           <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
             <div className="xl:col-span-7 space-y-4">
               <div className="bg-white rounded-xl px-4 py-2.5 border border-stone-300 flex items-center justify-between shadow-2xs print:hidden">
                 <div className="flex items-center gap-2 text-xs font-bold text-stone-800">
-                  <FileCheck2 className="w-4 h-4 text-[#00758f]" />
+                  <FileCheck2 className="w-4 h-4 text-[#2456a6]" />
                   <span>
-                    {sqlChapter === '1'
-                      ? 'BẢN DỊCH TIẾNG VIỆT — CHƯƠNG 1: DATABASES AND TABLES (HEAD FIRST SQL)'
-                      : 'BẢN DỊCH TIẾNG VIỆT — CHƯƠNG 4: BETTER WHERE CLAUSES — FILTERING ROWS (HEAD FIRST SQL)'}
+                    {algChapter === '0'
+                      ? 'BẢN DỊCH TIẾNG VIỆT — CHƯƠNG 0: INTRODUCTION (ALGORITHMS, JEFF ERICKSON)'
+                      : 'BẢN DỊCH TIẾNG VIỆT — CHƯƠNG 1: RECURSION (ALGORITHMS, JEFF ERICKSON)'}
                   </span>
                 </div>
                 <span className="text-[11px] text-stone-500 hidden md:inline">
-                  {sqlChapter === '1'
-                    ? 'Bản dịch ĐẦY ĐỦ 96 trang sách: console MySQL nguyên bản + mọi bài tập & lời giải'
-                    : 'Bản dịch ĐẦY ĐỦ 62 trang sách: console MySQL nguyên bản + mọi bài tập & lời giải'}
+                  {algChapter === '0'
+                    ? 'ĐẦY ĐỦ 19 trang sách + 4 hình vẽ lại SVG + mã giả & bản Python'
+                    : 'Bản dịch đầy đủ trang 21–68 + hình vẽ lại + mã giả & bản Python'}
                 </span>
               </div>
-              {sqlChapter === '1' ? <SQLChapter1 showSolutions={showSolutionsGlobal} /> : <SQLChapter4 showSolutions={showSolutionsGlobal} />}
+              <AlgChapterPages
+                pages={algChapter === '0' ? ALG_PAGES_0 : ALG_PAGES_1}
+                filter={selectedPageFilter}
+                chapterTag={algChapter === '0' ? 'Chương 0' : 'Chương 1'}
+                figures={ALG_FIGURES_ALL}
+              />
             </div>
             <div className="xl:col-span-5 xl:sticky xl:top-28 print:hidden">
               <LatexCodeViewer
                 activeSectionId={activeLatexSection}
                 onSelectSection={setActiveLatexSection}
-                sections={sqlChapter === '1' ? LATEX_SECTIONS_SQL1 : LATEX_SECTIONS_SQL4}
-                chapterTag={sqlChapter === '1' ? 'Chương 1' : 'Chương 4'}
-                pageRange={sqlChapter === '1' ? 'Databases & Tables' : 'Better WHERE Clauses'}
-                downloadPrefix={sqlChapter === '1' ? 'HeadFirst_SQL_Ch1' : 'HeadFirst_SQL_Ch4_Better_WHERE_Clauses_VI'}
+                sections={algChapter === '0' ? LATEX_SECTIONS_ALG0 : LATEX_SECTIONS_ALG1}
+                chapterTag={algChapter === '0' ? 'Chương 0' : 'Chương 1'}
+                pageRange={algChapter === '0' ? 'Trang 1 – 19' : 'Trang 21 – 68'}
+                downloadPrefix={algChapter === '0' ? 'JeffErickson_Algorithms_Ch0' : 'JeffErickson_Algorithms_Ch1'}
               />
             </div>
           </div>
@@ -857,8 +889,9 @@ export function App() {
             <span className="font-semibold text-stone-300">Toán học:</span> Chương 1 — John Napier, 1614 (e: The Story
             of a Number, Eli Maor). <span className="font-semibold text-stone-300">Hóa học:</span> Chương 13: Nitrogen
             &amp; sulfur (180–186), Chương 17 (226–233) &amp; Chương 18: Hợp chất carbonyl (234–243) &amp; Chương 25: Benzene and its compounds (382–392) &amp; Chương 26: Carboxylic acids and their derivatives (393–399).{' '}
-            <span className="font-semibold text-stone-300">SQL:</span> Chương 1 — Databases and Tables (Head First
-            SQL). <span className="font-semibold text-stone-300">Sinh học:</span> đang chờ tài liệu nguồn.
+            <span className="font-semibold text-stone-300">Python Algorithms:</span> Chương 0 — Introduction (tr. 1–19)
+            &amp; Chương 1 — Recursion (tr. 21–68), sách Algorithms của Jeff Erickson.{' '}
+            <span className="font-semibold text-stone-300">Sinh học:</span> đang chờ tài liệu nguồn.
           </div>
           <div className="text-stone-500">
             Sử dụng gói <code className="text-stone-300">tcolorbox</code>, <code className="text-stone-300">chemfig</code>,{' '}
