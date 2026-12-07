@@ -306,4 +306,374 @@ def merge(A, m):
       },
     ],
   },
+  /* ---------------- TRANG 28 ---------------- */
+  {
+    n: 28,
+    blocks: [
+      { k: 'p', t: 'B[k .. n]. Chứng minh tiến hành bằng quy nạp trên n − k + 1, số phần tử còn lại cần trộn.' },
+      {
+        k: 'p',
+        t: 'Nếu k > n, thuật toán trộn đúng đắn hai mảng con rỗng bằng cách hoàn toàn không làm gì. (Đây là trường hợp cơ sở của chứng minh quy nạp.) Ngược lại, có bốn trường hợp cần xét cho lần lặp thứ k của vòng lặp chính.',
+      },
+      {
+        k: 'ul',
+        items: [
+          'Nếu j > n, thì mảng con A[j .. n] rỗng, nên min(A[i .. m] ∪ A[j .. n]) = A[i].',
+          'Nếu i > m, thì mảng con A[i .. m] rỗng, nên min(A[i .. m] ∪ A[j .. n]) = A[j].',
+          'Ngược lại, nếu A[i] < A[j], thì min(A[i .. m] ∪ A[j .. n]) = A[i].',
+          'Ngược lại, ta phải có A[i] ≥ A[j], và min(A[i .. m] ∪ A[j .. n]) = A[j].',
+        ],
+      },
+      {
+        k: 'p',
+        t: 'Trong cả bốn trường hợp, B[k] được gán đúng đắn phần tử nhỏ nhất của A[i .. m] ∪ A[j .. n]. Trong hai trường hợp có phép gán B[k] ← A[i], Cô Tiên Đệ quy trộn đúng đắn — xin lỗi, ý tôi là Giả thuyết Quy nạp kéo theo rằng n − k lần lặp cuối của vòng lặp chính trộn đúng đắn A[i + 1 .. m] và A[j .. n] vào B[k + 1 .. n]. Tương tự, trong hai trường hợp kia, Cô Tiên Đệ quy cũng trộn đúng đắn phần còn lại của các mảng con. □',
+      },
+      {
+        k: 'p',
+        t: '**Định lý 1.2.** MergeSort sắp xếp đúng đắn mọi mảng đầu vào A[1 .. n].\n*Chứng minh:* Ta chứng minh định lý bằng quy nạp trên n. Nếu n ≤ 1, thuật toán đúng đắn không làm gì. Ngược lại, Cô Tiên Đệ quy sắp đúng đắn — xin lỗi, ý tôi là giả thuyết quy nạp kéo theo rằng thuật toán của ta sắp đúng đắn hai mảng con nhỏ hơn A[1 .. m] và A[m + 1 .. n], sau đó chúng được Merge đúng đắn thành một mảng đã sắp duy nhất (bởi Bổ đề 1.1). □',
+      },
+      { k: 'h3', t: 'Phân tích (Analysis)' },
+      {
+        k: 'p',
+        t: 'Vì thuật toán MergeSort đệ quy, thời gian chạy của nó được diễn đạt tự nhiên như một hệ thức truy hồi. Merge rõ ràng mất thời gian O(n), vì nó là một vòng for đơn giản với công việc hằng số mỗi lần lặp. Ta thu được ngay hệ thức truy hồi sau cho MergeSort:',
+      },
+      { k: 'eq', t: 'T(n) = T(⌈n/2⌉) + T(⌊n/2⌋) + O(n).' },
+      {
+        k: 'p',
+        t: 'Như trong phần lớn các hệ thức chia-để-trị, ta có thể an toàn bỏ các sàn và trần (bằng một kỹ thuật gọi là *phép biến đổi miền (domain transformations)* mô tả sau trong chương này), cho ta hệ thức đơn giản hơn T(n) = 2T(n/2) + O(n). Trường hợp “mọi mức bằng nhau” của phương pháp cây đệ quy (cũng mô tả sau trong chương) kéo theo ngay nghiệm dạng đóng T(n) = O(n log n). Ngay cả khi bạn (chưa) quen với cây đệ quy, bạn có thể kiểm chứng nghiệm T(n) = O(n log n) bằng quy nạp.',
+      },
+    ],
+  },
+  /* ---------------- TRANG 29 ---------------- */
+  {
+    n: 29,
+    blocks: [
+      { k: 'h2', t: '1.5 Sắp xếp nhanh (Quicksort)' },
+      {
+        k: 'p',
+        t: 'Quicksort là một thuật toán sắp xếp đệ quy khác, được Tony Hoare khám phá năm 1959 và xuất bản lần đầu năm 1961. Trong thuật toán này, công việc khó là chia mảng thành các tập con sao cho việc trộn kết quả cuối là tầm thường.',
+      },
+      {
+        k: 'ul',
+        items: [
+          'Chọn một phần tử chốt (pivot) từ mảng.',
+          'Phân hoạch (partition) mảng thành ba mảng con chứa các phần tử nhỏ hơn chốt, bản thân phần tử chốt, và các phần tử lớn hơn chốt.',
+          'Đệ quy quicksort mảng con đầu và mảng con cuối.',
+        ],
+      },
+      {
+        k: 'fig',
+        id: 'fig1_7',
+        cap: '**Hình 1.7.** Một ví dụ quicksort trên SORTINGEXAMPLE: chọn pivot P, phân hoạch thành {nhỏ hơn} P {lớn hơn}, rồi đệ quy hai bên.',
+      },
+      {
+        k: 'p',
+        t: 'Một mô tả chi tiết hơn của thuật toán cho ở Hình 1.8. Trong chương trình con Partition tách riêng, tham số đầu vào p là chỉ số của phần tử chốt trong mảng chưa sắp; chương trình con phân hoạch mảng và trả về chỉ số mới của chốt. Có nhiều thuật toán phân hoạch hiệu quả khác nhau; thuật toán tôi trình bày ở đây được gán cho Nico Lomuto.⁶ Biến ℓ đếm số phần tử trong mảng ℓess (nhỏ hơn) phần tử chốt.',
+      },
+      {
+        k: 'code',
+        title: 'Hình 1.8 — Quicksort',
+        lang: 'pseudo',
+        t: `QuickSort(A[1 .. n]):
+  if (n > 1)
+    chọn một phần tử chốt A[p]
+    r ← Partition(A, p)
+    QuickSort(A[1 .. r − 1])      〈〈Đệ quy!〉〉
+    QuickSort(A[r + 1 .. n])      〈〈Đệ quy!〉〉
+
+Partition(A[1 .. n], p):
+  swap A[p] ↔ A[n]
+  ℓ ← 0                           〈〈# phần tử < chốt〉〉
+  for i ← 1 to n − 1
+    if A[i] < A[n]
+      ℓ ← ℓ + 1
+      swap A[ℓ] ↔ A[i]
+  swap A[1] ↔ A[ℓ + 1]
+  return ℓ + 1`,
+      },
+      {
+        k: 'code',
+        lang: 'python',
+        title: 'Bản cài đặt Python — QuickSort (phân hoạch Lomuto)',
+        t: `def quick_sort(A, lo=0, hi=None):
+    if hi is None:
+        hi = len(A) - 1
+    if lo < hi:
+        r = partition(A, lo, hi)
+        quick_sort(A, lo, r - 1)        # đệ quy!
+        quick_sort(A, r + 1, hi)        # đệ quy!
+
+def partition(A, lo, hi):
+    A[hi], A[lo] = A[lo], A[hi]         # đưa chốt về cuối
+    pivot = A[hi]
+    l = 0                               # số phần tử < chốt
+    for i in range(lo, hi):
+        if A[i] < pivot:
+            A[lo + l], A[i] = A[i], A[lo + l]
+            l += 1
+    A[lo + l], A[hi] = A[hi], A[lo + l]
+    return lo + l`,
+      },
+      { k: 'h3', t: 'Tính đúng đắn (Correctness)' },
+      {
+        k: 'p',
+        t: 'Giống như mergesort, chứng minh QuickSort đúng đắn cần hai chứng minh quy nạp riêng rẽ: một để chứng minh Partition phân hoạch đúng đắn mảng, và',
+      },
+      {
+        k: 'fn',
+        n: '6',
+        t: 'Hoare đề xuất một thuật toán phân hoạch “hai chiều” phức tạp hơn có một vài lợi thế thực tiễn so với thuật toán của Lomuto. Mặt khác, thuật toán phân hoạch của Hoare là một trong những nơi các lỗi sai-số-một (off-by-one) đi đến chỗ chết.',
+      },
+    ],
+  },
+  /* ---------------- TRANG 30 ---------------- */
+  {
+    n: 30,
+    blocks: [
+      {
+        k: 'p',
+        t: 'cái kia để chứng minh QuickSort sắp đúng đắn giả sử Partition đúng đắn. Để chứng minh Partition đúng đắn, ta cần chứng minh bất biến vòng lặp sau: Tại cuối mỗi lần lặp của vòng lặp chính, mọi thứ trong mảng con A[1 .. ℓ] đều ℓess (nhỏ hơn) A[n], và không gì trong mảng con A[ℓ + 1 .. i] nhỏ hơn A[n]. Tôi để lại các chi tiết thẳng thớm nhưng tẻ nhạt còn lại như bài tập cho độc giả.',
+      },
+      { k: 'h3', t: 'Phân tích (Analysis)' },
+      {
+        k: 'p',
+        t: 'Phân tích của quicksort cũng tương tự mergesort. Partition rõ ràng chạy trong thời gian O(n), vì nó là một vòng for đơn giản với công việc hằng số mỗi lần lặp. Với QuickSort, ta thu được một hệ thức truy hồi phụ thuộc r, hạng của phần tử chốt được chọn:',
+      },
+      { k: 'eq', t: 'T(n) = T(r − 1) + T(n − r) + O(n).' },
+      {
+        k: 'p',
+        t: 'Nếu bằng cách nào đó ta luôn chọn chốt là phần tử trung vị của mảng A, ta sẽ có r = ⌈n/2⌉, hai bài toán con sẽ gần bằng nhau nhất có thể, hệ thức trở thành T(n) = 2T(⌈n/2⌉ − 1) + O(n) ≤ 2T(n/2) + O(n), và ta có T(n) = O(n log n) bằng phương pháp cây đệ quy.',
+      },
+      {
+        k: 'p',
+        t: 'Thật vậy, như ta sẽ thấy sau trong chương này, ta thực sự có thể định vị phần tử trung vị trong một mảng chưa sắp trong thời gian tuyến tính, nhưng thuật toán khá phức tạp, và hằng số ẩn trong ký hiệu O(·) đủ lớn để khiến thuật toán sắp xếp kết quả không thực tế. Trong thực tế, phần lớn lập trình viên bằng lòng với thứ gì đó đơn giản, như chọn phần tử đầu hoặc cuối của mảng. Trong trường hợp này, r có thể nhận mọi giá trị giữa 1 và n, nên ta có T(n) = max₁≤r≤n [T(r − 1) + T(n − r)] + O(n). Trong trường hợp xấu nhất, hai bài toán con hoàn toàn mất cân bằng — hoặc r = 1 hoặc r = n — và hệ thức trở thành T(n) ≤ T(n − 1) + O(n). Nghiệm là T(n) = O(n²).',
+      },
+      {
+        k: 'p',
+        t: 'Một heuristic phổ biến khác gọi là “trung vị của ba (median of three)” — chọn ba phần tử (thường ở đầu, giữa, và cuối mảng), và lấy trung vị của ba phần tử đó làm chốt. Mặc dù heuristic này hơi hiệu quả hơn trong thực tế so với chỉ chọn một phần tử, đặc biệt khi mảng đã (gần) sắp, ta vẫn có thể có r = 2 hoặc r = n − 1 trong trường hợp xấu nhất. Với heuristic trung vị của ba, hệ thức trở thành T(n) ≤ T(1) + T(n − 2) + O(n), mà nghiệm vẫn là T(n) = O(n²).',
+      },
+      {
+        k: 'p',
+        t: 'Trực giác mà nói, phần tử chốt nên “thường thường” rơi vào đâu đó giữa mảng, chẳng hạn giữa n/10 và 9n/10. Quan sát này gợi ý rằng',
+      },
+    ],
+  },
+  /* ---------------- TRANG 31 ---------------- */
+  {
+    n: 31,
+    blocks: [
+      {
+        k: 'p',
+        t: 'thời gian chạy trường hợp trung bình nên là O(n log n). Mặc dù trực giác này thực sự đúng, nó đúng chỉ dưới giả định hoàn toàn không thực tế rằng mọi hoán vị của mảng đầu vào đều đồng khả năng. Dữ liệu thế giới thực có thể ngẫu nhiên, nhưng nó không ngẫu nhiên theo bất kỳ cách nào bạn có thể dự đoán trước, và chắc chắn không đồng nhất!⁷',
+      },
+      { k: 'p', t: 'Thỉnh thoảng người ta xem xét thời gian chạy “trường hợp tốt nhất” vì lý do nào đó. Chúng ta sẽ không.' },
+      { k: 'h2', t: '1.6 Mẫu hình (The Pattern)' },
+      {
+        k: 'p',
+        t: 'Cả mergesort và quicksort đều theo một mẫu hình ba bước tổng quát gọi là **chia để trị (divide and conquer)**:',
+      },
+      {
+        k: 'ul',
+        items: [
+          'Chia thể hiện đã cho của bài toán thành nhiều thể hiện nhỏ hơn độc lập.',
+          'Ủy thác mỗi thể hiện nhỏ hơn cho Cô Tiên Đệ quy.',
+          'Kết hợp các lời giải của các thể hiện nhỏ hơn thành lời giải cuối cho thể hiện đã cho.',
+        ],
+      },
+      {
+        k: 'p',
+        t: 'Nếu kích thước của bất kỳ thể hiện nào rơi xuống dưới một ngưỡng hằng số nào đó, ta từ bỏ đệ quy và giải bài toán trực tiếp, bằng vét cạn, trong thời gian hằng số. Chứng minh một thuật toán chia-để-trị đúng đắn hầu như luôn đòi hỏi quy nạp. Phân tích thời gian chạy đòi hỏi thiết lập và giải một hệ thức truy hồi, mà thường (nhưng đáng tiếc không luôn luôn!) có thể giải dùng cây đệ quy.',
+      },
+      { k: 'h2', t: '1.7 Cây đệ quy (Recursion Trees)' },
+      {
+        k: 'p',
+        t: 'Vậy những “cây đệ quy” tôi cứ nhắc đến là gì? Cây đệ quy là một công cụ hình ảnh đơn giản, tổng quát để giải các hệ thức truy hồi chia-để-trị. Một cây đệ quy là một cây có gốc với một nút cho mỗi bài toán con đệ quy. Giá trị của mỗi nút là lượng thời gian chi cho bài toán con tương ứng *không kể các lời gọi đệ quy*. Do đó, tổng thời gian chạy của thuật toán là tổng giá trị của mọi nút trong cây.',
+      },
+      {
+        k: 'p',
+        t: 'Để làm ý tưởng này cụ thể hơn, tưởng tượng một thuật toán chia-để-trị chi thời gian O(f(n)) cho công việc không đệ quy, rồi thực hiện r lời gọi đệ quy, mỗi lời trên một bài toán kích thước n/c. Sai khác các hằng số (mà ta có thể',
+      },
+      {
+        k: 'fn',
+        n: '7',
+        t: 'Mặt khác, nếu ta chọn chỉ số chốt p ngẫu nhiên đều, thì Quicksort chạy trong thời gian O(n log n) với xác suất cao, với mọi mảng đầu vào có thể. Khác biệt chìa khoá là tính ngẫu nhiên được điều khiển bởi thuật toán của ta, chứ không bởi đối thủ độc đoán toàn năng đưa ta dữ liệu đầu vào sau khi đọc mã của ta. Phân tích của randomized quicksort đáng tiếc nằm ngoài phạm vi cuốn sách này, nhưng bạn có thể tìm các ghi chú bài giảng liên quan tại http://algorithms.wtf/.',
+      },
+    ],
+  },
+  /* ---------------- TRANG 32 ---------------- */
+  {
+    n: 32,
+    blocks: [
+      {
+        k: 'p',
+        t: 'giấu trong ký hiệu O()), thời gian chạy của thuật toán này bị chi phối bởi hệ thức truy hồi',
+      },
+      { k: 'eq', t: 'T(n) = r·T(n/c) + f(n).' },
+      {
+        k: 'p',
+        t: 'Gốc của cây đệ quy cho T(n) có giá trị f(n) và r con, mỗi con là gốc của một cây đệ quy (định nghĩa đệ quy) cho T(n/c). Tương đương, một cây đệ quy là một cây r-phân đầy đủ trong đó mỗi nút ở độ sâu d chứa giá trị f(n/cᵈ). (Cứ thoải mái giả định n là một lũy thừa nguyên của c, để n/cᵈ luôn nguyên, mặc dù thật ra điều này không quan trọng.)',
+      },
+      { k: 'p', t: 'Trong thực tế, tôi khuyến nghị vẽ ra hai hoặc ba mức đầu của cây, như ở Hình 1.9.' },
+      {
+        k: 'fig',
+        id: 'fig1_9',
+        cap: '**Hình 1.9.** Cây đệ quy cho hệ thức T(n) = r·T(n/c) + f(n): mỗi mức i có rⁱ nút giá trị f(n/cⁱ); cột phải là tổng từng mức, cộng lại cho T(n).',
+      },
+      {
+        k: 'p',
+        t: 'Các lá của cây đệ quy tương ứng với (các) trường hợp cơ sở của hệ thức. Vì ta chỉ tìm các cận tiệm cận, trường hợp cơ sở chính xác thực sự không quan trọng; ta có thể an toàn giả định T(n) = 1 với mọi n ≤ n₀, với n₀ là một hằng số dương tuỳ ý. Đặc biệt, ta có thể chọn bất cứ giá trị n₀ nào tiện nhất cho phân tích của mình. Với ví dụ này, tôi chọn n₀ = 1.',
+      },
+      {
+        k: 'p',
+        t: 'Giờ T(n) là tổng mọi giá trị trong cây đệ quy; ta có thể đánh giá tổng này bằng cách xét cây theo từng mức. Với mỗi số nguyên i, mức thứ i của cây có đúng rⁱ nút, mỗi nút giá trị f(n/cⁱ). Do đó,',
+      },
+      { k: 'eq', t: 'T(n) = Σᵢ₌₀…ᴸ rⁱ·f(n/cⁱ)   (Σ)', note: 'với L là độ sâu của cây.' },
+      {
+        k: 'p',
+        t: 'Trường hợp cơ sở n₀ = 1 kéo theo ngay L = log_c n, vì n/cᴸ = n₀ = 1. Suy ra số lá trong cây đệ quy là chính xác rᴸ = r^(log_c n) = n^(log_c r). Do đó, số hạng cuối trong tổng theo mức (Σ) là n^(log_c r)·f(1) = O(n^(log_c r)), vì f(1) = O(1).',
+      },
+    ],
+  },
+  /* ---------------- TRANG 33 ---------------- */
+  {
+    n: 33,
+    blocks: [
+      { k: 'p', t: 'Có ba trường hợp phổ biến trong đó tổng theo mức (Σ) đặc biệt dễ đánh giá:' },
+      {
+        k: 'ul',
+        items: [
+          '**Giảm (Decreasing):** Nếu tổng là một chuỗi hình học giảm — mỗi số hạng nhỏ hơn số hạng trước một hằng số lần — thì T(n) = O(f(n)). Trong trường hợp này, tổng bị chi phối bởi giá trị tại gốc của cây đệ quy.',
+          '**Bằng (Equal):** Nếu mọi số hạng trong tổng bằng nhau, ta có ngay T(n) = O(f(n)·L) = O(f(n)·log n). (Hằng số c tan biến vào ký hiệu O().)',
+          '**Tăng (Increasing):** Nếu tổng là một chuỗi hình học tăng — mỗi số hạng lớn hơn số hạng trước một hằng số lần — thì T(n) = O(n^(log_c r)). Trong trường hợp này, tổng bị chi phối bởi số lá trong cây đệ quy.',
+        ],
+      },
+      {
+        k: 'p',
+        t: 'Trong trường hợp thứ nhất và thứ ba, chỉ số hạng lớn nhất trong chuỗi hình học là quan trọng; mọi số hạng khác bị ký hiệu O(·) nuốt chửng. Trong trường hợp giảm, ta thậm chí không cần tính L; cận trên tiệm cận vẫn đúng ngay cả khi cây đệ quy vô hạn!',
+      },
+      {
+        k: 'p',
+        t: 'Ví dụ, nếu ta vẽ ra vài mức đầu của cây đệ quy cho hệ thức mergesort (đã đơn giản hoá) T(n) = 2T(n/2) + O(n), ta phát hiện mọi mức bằng nhau, điều này kéo theo ngay T(n) = O(n log n).',
+      },
+      {
+        k: 'p',
+        t: 'Kỹ thuật cây đệ quy cũng dùng được cho các thuật toán mà các bài toán con đệ quy có kích thước khác nhau. Như một ví dụ cực đoan, hệ thức trường hợp xấu nhất của quicksort T(n) = T(n−1) + T(1) + O(n) cho ta một cây đệ quy hoàn toàn mất cân bằng, trong đó một con của mỗi nút trong là một lá. Tổng theo mức không rơi vào bất kỳ categorie mặc định nào trong ba loại của ta, nhưng ta vẫn suy ra được nghiệm T(n) = O(n²) bằng cách quan sát rằng mọi giá trị mức nhiều nhất là n và có nhiều nhất n mức. (Hơn nữa, vì n/2 mức mỗi mức có giá trị ít nhất n/2, phân tích này có thể cải thiện nhiều nhất một hằng số lần, mà với mục đích của ta nghĩa là không chút nào.)',
+      },
+      {
+        k: 'fig',
+        id: 'fig1_10',
+        cap: '**Hình 1.10.** Các cây đệ quy cho mergesort (trái: mọi mức bằng nhau) và quicksort trường hợp xấu nhất (phải: cây mất cân bằng, mỗi nút trong có một lá).',
+      },
+    ],
+  },
+  /* ---------------- TRANG 34 ---------------- */
+  {
+    n: 34,
+    blocks: [
+      { k: 'h3', t: 'Bỏ qua sàn và trần là ổn, thật đấy (Ignoring Floors and Ceilings Is Okay, Honest)' },
+      {
+        k: 'p',
+        t: 'Độc giả cẩn thận có thể phản đối rằng phân tích của ta đã giấu một chi tiết quan trọng dưới thảm. Thời gian chạy của mergesort không thực sự tuân theo hệ thức T(n) = 2T(n/2) + O(n); xét cho cùng, kích thước đầu vào n có thể lẻ, và việc sắp một mảng kích thước 42½ hay 17⅞ có thể nghĩa là gì? Hệ thức mergesort thực tế hơi lộn xộn hơn:',
+      },
+      { k: 'eq', t: 'T(n) = T(⌈n/2⌉) + T(⌊n/2⌋) + O(n).' },
+      {
+        k: 'p',
+        t: 'Chắc chắn, ta có thể kiểm tra T(n) = O(n log n) dùng quy nạp, nhưng các tính toán cần thiết sẽ kinh khủng. May thay, có một kỹ thuật đơn giản để loại các sàn và trần, gọi là **phép biến đổi miền (domain transformation)**.',
+      },
+      {
+        k: 'ul',
+        items: [
+          'Trước tiên, ta ước lượng quá T(n), một lần bằng cách giả vờ hai kích thước bài toán con bằng nhau, và một lần nữa để khử trần: T(n) ≤ 2T(⌈n/2⌉) + n ≤ 2T(n/2 + 1) + n.⁸',
+          'Thứ hai, ta định nghĩa một hàm mới S(n) = T(n + α), chọn hằng số α sao cho S(n) thoả hệ thức đơn giản hơn dạng S(n) ≤ 2S(n/2) + O(n). Để tìm hằng số α đúng, ta suy ra một hệ thức cho S từ hệ thức đã cho cho T:',
+        ],
+      },
+      {
+        k: 'code',
+        lang: 'pseudo',
+        t: `S(n)  = T(n + α)                [định nghĩa S]
+     ≤ 2T(n/2 + α/2 + 1) + n + α   [hệ thức cho T]
+     = 2S(n/2 − α/2 + 1) + n + α   [định nghĩa S]`,
+      },
+      {
+        k: 'p',
+        t: 'Đặt α = 2 đơn giản hoá hệ thức này thành S(n) ≤ 2S(n/2) + n + 2, đúng điều ta muốn.',
+      },
+      {
+        k: 'ul',
+        items: [
+          'Cuối cùng, phương pháp cây đệ quy kéo theo S(n) = O(n log n), và do đó T(n) = S(n − 2) = O((n − 2)·log(n − 2)) = O(n log n), đúng như đã hứa.',
+        ],
+      },
+      {
+        k: 'p',
+        t: 'Các phép biến đổi miền tương tự có thể dùng để loại sàn, trần, và thậm chí các số hạng bậc thấp khỏi bất kỳ hệ thức chia-để-trị nào. Nhưng giờ ta đã nhận ra điều này, ta không cần bận tâm mài qua các chi tiết thêm lần nào nữa! Từ giờ trở đi, đối mặt với bất kỳ hệ thức chia-để-trị nào, tôi sẽ lặng lẽ quét sàn và trần và các số hạng bậc thấp xuống thảm, và tôi khuyến khích bạn làm tương tự.',
+      },
+      {
+        k: 'fn',
+        n: '8',
+        t: 'Về mặt hình thức, ta đang xem T như một hàm trên các số thực, không chỉ các số nguyên, thoả hệ thức đã cho với trường hợp cơ sở T(n) = C với mọi n ≤ n₀, với các số thực C ≥ 0 và n₀ > 0 nào đó mà giá trị không quan trọng. Nếu n tình cờ là số nguyên, thì T(n) trùng với thời gian chạy của một thuật toán trên đầu vào kích thước n, nhưng điều đó cũng chẳng quan trọng.',
+      },
+    ],
+  },
+  /* ---------------- TRANG 35 ---------------- */
+  {
+    n: 35,
+    blocks: [
+      { k: 'h2', t: '1.8 Chọn phần tử thời gian tuyến tính (Linear-Time Selection)' },
+      {
+        k: 'p',
+        t: 'Trong thảo luận về quicksort, tôi đã khẳng định qua loa rằng ta có thể tìm trung vị của một mảng chưa sắp trong thời gian tuyến tính. Thuật toán đầu tiên như vậy được Manuel Blum, Bob Floyd, Vaughan Pratt, Ron Rivest, và Bob Tarjan khám phá vào đầu những năm 1970. Thuật toán của họ thực ra giải bài toán tổng quát hơn là chọn phần tử lớn thứ k trong một mảng n phần tử, cho trước mảng và số nguyên k làm đầu vào, dùng một biến thể của một thuật toán gọi là **quickselect** hay **quicksort một tay**. Quickselect được Tony Hoare mô tả lần đầu năm 1961, đúng trên cùng trang nơi ông xuất bản quicksort lần đầu.',
+      },
+      {
+        k: 'p',
+        t: 'Thuật toán quickselect tổng quát chọn một phần tử chốt, phân hoạch mảng dùng cùng chương trình con Partition như QuickSort, rồi đệ quy tìm kiếm chỉ một trong hai mảng con. Quan trọng là, tính đúng đắn của thuật toán này không phụ thuộc vào cách chọn chốt.',
+      },
+      {
+        k: 'code',
+        lang: 'pseudo',
+        t: `QuickSelect(A[1 .. n], k):
+  if n = 1
+    return A[1]
+  else
+    chọn một phần tử chốt A[p]
+    r ← Partition(A[1 .. n], p)
+    if k < r
+      return QuickSelect(A[1 .. r − 1], k)      〈〈Đệ quy!〉〉
+    else if k > r
+      return QuickSelect(A[r + 1 .. n], k − r)  〈〈Đệ quy!〉〉
+    else
+      return A[r]`,
+      },
+      {
+        k: 'code',
+        lang: 'python',
+        title: 'Bản cài đặt Python — QuickSelect',
+        t: `def quick_select(A, k, lo=0, hi=None):
+    hi = len(A) - 1 if hi is None else hi
+    if lo == hi:
+        return A[lo]
+    p = lo                                  # chọn chốt tuỳ ý
+    r = partition(A, lo, hi)                # như QuickSort (Lomuto)
+    if k < r:
+        return quick_select(A, k, lo, r - 1)
+    elif k > r:
+        return quick_select(A, k, r + 1, hi)
+    else:
+        return A[r]`,
+      },
+      {
+        k: 'p',
+        t: 'Thời gian chạy trường hợp xấu nhất của thuật toán QuickSelect của Hoare tuân theo một hệ thức tương tự QuickSort. Ta không biết giá trị của r hay ta sẽ đệ quy tìm mảng con nào trong hai mảng, nên ta cứ giả định điều xấu nhất.',
+      },
+      { k: 'eq', t: 'T(n) ≤ max₁≤r≤n max{T(r − 1), T(n − r)} + O(n)' },
+      {
+        k: 'p',
+        t: 'Ta có thể đơn giản hoá hệ thức đôi chút bằng cách cho ℓ ký hiệu độ dài của bài toán con đệ quy: T(n) ≤ max₀≤ℓ≤n−1 T(ℓ) + O(n). Nếu phần tử chốt được chọn luôn là phần tử nhỏ nhất hoặc lớn nhất trong mảng, hệ thức đơn giản thành T(n) = T(n − 1) + O(n), kéo theo T(n) = O(n²). (Cây đệ quy cho hệ thức này chỉ là một đường đơn giản.)',
+      },
+      {
+        k: 'p',
+        t: 'Ta có thể tránh hành vi trường hợp xấu nhất bậc hai này nếu bằng cách nào đó chọn được một chốt tốt một cách màu nhiệm, nghĩa là ℓ ≤ αn với một hằng số α < 1 nào đó. Trong',
+      },
+    ],
+  },
 ];

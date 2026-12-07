@@ -176,9 +176,175 @@ export const Fig1_5: React.FC = () => {
   );
 };
 
+/* ============ Hình 1.7: ví dụ quicksort trên SORTINGEXAMPLE (pivot P) ============ */
+export const Fig1_7: React.FC = () => {
+  const rows: { label: string; letters: string[]; pivot?: number; zones?: boolean }[] = [
+    { label: 'Input:', letters: 'SORTINGEXAMPLE'.split('') },
+    { label: 'Chọn pivot:', letters: 'SORTINGEXAMPLE'.split(''), pivot: 11 },
+    { label: 'Partition:', letters: 'AGOEINLMPTXSR'.split(''), pivot: 8, zones: true },
+    { label: 'Recurse Left:', letters: 'AEGILMNOPTXSR'.split(''), pivot: 8, zones: true },
+    { label: 'Recurse Right:', letters: 'AEGILMNOPRSTX'.split('') },
+  ];
+  const bw = 21;
+  const x0 = 118;
+  return (
+    <svg viewBox="0 0 430 130" className="mx-auto w-full max-w-[430px]">
+      {rows.map((r, ri) => {
+        const y = 10 + ri * 23;
+        return (
+          <g key={ri}>
+            <text x={112} y={y + 13} style={TXT} textAnchor="end" fontWeight={700}>
+              {r.label}
+            </text>
+            {r.letters.map((ch, ci) => {
+              const isP = ci === r.pivot;
+              const zone = r.zones ? (ci < 8 ? '#dbeafe' : ci > 8 ? '#fde4e0' : '#fdf0d5') : '#ffffff';
+              return (
+                <g key={ci}>
+                  <rect
+                    x={x0 + ci * bw}
+                    y={y}
+                    width={bw - 2}
+                    height={17}
+                    fill={isP ? '#fdf0d5' : zone}
+                    stroke={isP ? '#b8912f' : '#a8a29e'}
+                    strokeWidth={isP ? 1.6 : 0.9}
+                  />
+                  <text
+                    x={x0 + ci * bw + (bw - 2) / 2}
+                    y={y + 12.5}
+                    style={{ fontFamily: 'ui-monospace, monospace', fontSize: 10.5, fill: INK }}
+                    textAnchor="middle"
+                  >
+                    {ch}
+                  </text>
+                </g>
+              );
+            })}
+          </g>
+        );
+      })}
+    </svg>
+  );
+};
+
+/* nút cây đệ quy */
+const Node: React.FC<{ x: number; y: number; t: string; w?: number; small?: boolean }> = ({ x, y, t, w, small }) => {
+  const ww = w ?? (small ? 34 : 44);
+  return (
+    <g>
+      <rect x={x - ww / 2} y={y - 10} width={ww} height={18} rx={5} fill="#eef4ff" stroke="#2456a6" strokeWidth={0.9} />
+      <text
+        x={x}
+        y={y + 3.5}
+        style={{ fontFamily: 'ui-monospace, monospace', fontSize: small ? 8.5 : 10.5, fill: INK }}
+        textAnchor="middle"
+      >
+        {t}
+      </text>
+    </g>
+  );
+};
+
+/* ============ Hình 1.9: cây đệ quy cho T(n) = r·T(n/c) + f(n) ============ */
+export const Fig1_9: React.FC = () => {
+  const l1 = [120, 250, 380, 510];
+  const l2 = (p: number) => [p - 42, p - 14, p + 14, p + 42];
+  return (
+    <svg viewBox="0 0 660 290" className="mx-auto w-full max-w-[660px]">
+      <g stroke={GRAY_D} strokeWidth={0.9} fill="none">
+        {l1.map((x, i) => (
+          <line key={i} x1={315} y1={30} x2={x} y2={70} />
+        ))}
+        {l1.map((p, i) =>
+          l2(p).map((x, j) => <line key={`${i}-${j}`} x1={p} y1={90} x2={x} y2={130} />)
+        )}
+        {l1.map((p, i) =>
+          l2(p).map((x, j) => <line key={`d${i}-${j}`} x1={x} y1={150} x2={x} y2={225} strokeDasharray="2 3" />)
+        )}
+      </g>
+      <text x={200} y={48} style={TXT} fontStyle="italic">r</text>
+      <text x={160} y={108} style={TXT} fontStyle="italic">r</text>
+      <Node x={315} y={20} t="f(n)" />
+      {l1.map((x, i) => (
+        <Node key={i} x={x} y={80} t="f(n/c)" w={48} />
+      ))}
+      {l1.map((p, i) =>
+        l2(p).map((x, j) => <Node key={`${i}-${j}`} x={x} y={140} t="f(n/c²)" w={40} small />)
+      )}
+      {l1.map((p, i) =>
+        l2(p).map((x, j) => (
+          <Node key={`L${i}-${j}`} x={x} y={235} t="f(n/cᴸ)" w={44} small />
+        ))
+      )}
+      {/* tổng theo mức */}
+      <g style={{ fontFamily: 'ui-monospace, monospace', fontSize: 10.5, fill: INK }}>
+        <text x={600} y={24}>f(n)</text>
+        <text x={600} y={84}>r·f(n/c)</text>
+        <text x={600} y={144}>r²·f(n/c²)</text>
+        <text x={600} y={200}>⋮</text>
+        <text x={600} y={239}>rᴸ·f(n/cᴸ)</text>
+        <text x={586} y={54}>+</text>
+        <text x={586} y={114}>+</text>
+        <text x={586} y={174}>+</text>
+        <text x={586} y={222}>+</text>
+      </g>
+    </svg>
+  );
+};
+
+/* ============ Hình 1.10: cây đệ quy của mergesort và quicksort ============ */
+export const Fig1_10: React.FC = () => (
+  <svg viewBox="0 0 660 240" className="mx-auto w-full max-w-[660px]">
+    <g stroke={GRAY_D} strokeWidth={0.9} fill="none">
+      {/* mergesort */}
+      <line x1={160} y1={30} x2={100} y2={70} />
+      <line x1={160} y1={30} x2={220} y2={70} />
+      <line x1={100} y1={90} x2={70} y2={130} />
+      <line x1={100} y1={90} x2={130} y2={130} />
+      <line x1={220} y1={90} x2={190} y2={130} />
+      <line x1={220} y1={90} x2={250} y2={130} />
+      {[70, 130, 190, 250].map((x, i) => (
+        <g key={i}>
+          <line x1={x} y1={150} x2={x - 15} y2={185} />
+          <line x1={x} y1={150} x2={x + 15} y2={185} />
+        </g>
+      ))}
+      {/* quicksort */}
+      <line x1={480} y1={30} x2={430} y2={70} />
+      <line x1={480} y1={30} x2={560} y2={70} />
+      <line x1={430} y1={90} x2={390} y2={130} />
+      <line x1={430} y1={90} x2={470} y2={130} />
+      <line x1={390} y1={150} x2={350} y2={185} />
+      <line x1={390} y1={150} x2={430} y2={185} />
+    </g>
+    <Node x={160} y={20} t="n" w={30} />
+    <Node x={100} y={80} t="n/2" w={36} />
+    <Node x={220} y={80} t="n/2" w={36} />
+    {[70, 130, 190, 250].map((x, i) => (
+      <Node key={i} x={x} y={140} t="n/4" w={34} small />
+    ))}
+    {[55, 85, 115, 145, 175, 205, 235, 265].map((x, i) => (
+      <Node key={`m${i}`} x={x} y={195} t="n/8" w={30} small />
+    ))}
+    <text x={120} y={228} style={TXT}>mergesort: mọi mức bằng nhau → T(n) = O(n log n)</text>
+    <Node x={480} y={20} t="n" w={30} />
+    <Node x={430} y={80} t="n−1" w={36} />
+    <Node x={560} y={80} t="1" w={22} />
+    <Node x={390} y={140} t="n−2" w={36} />
+    <Node x={470} y={140} t="1" w={22} />
+    <Node x={350} y={195} t="n−3" w={36} />
+    <Node x={430} y={195} t="1" w={22} />
+    <text x={350} y={228} style={TXT}>quicksort xấu nhất: cây mất cân bằng → T(n) = O(n²)</text>
+  </svg>
+);
+
 export const ALG_FIGURES_1: Record<string, React.FC> = {
   fig1_1: Fig1_1,
   fig1_2: Fig1_2,
   fig1_3: Fig1_3,
   fig1_5: Fig1_5,
+  fig1_7: Fig1_7,
+  fig1_9: Fig1_9,
+  fig1_10: Fig1_10,
 };
